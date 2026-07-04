@@ -9,7 +9,7 @@
 	function enterApp() {
 		if (signing) return;
 		signing = true;
-		setTimeout(() => goto('/dashboard'), 650);
+		setTimeout(() => goto('/dashboard'), 350);
 	}
 
 	const previewSeries = {
@@ -20,7 +20,7 @@
 </script>
 
 <svelte:head>
-	<title>Masuk · Nera Finance</title>
+	<title>Masuk · Alphanusa Accounting</title>
 </svelte:head>
 
 <div class="flex h-screen w-full overflow-hidden bg-white">
@@ -42,7 +42,7 @@
 			<span class="flex h-8 w-8 items-center justify-center rounded-[9px] bg-accent shadow-[0_2px_10px_rgba(47,107,255,.5)]">
 				<span class="h-3.25 w-3.25 rounded-sm bg-white" style="transform:rotate(45deg)"></span>
 			</span>
-			<span class="text-base font-bold tracking-tight text-emerald-50/95">Nera Finance</span>
+			<span class="text-base font-bold tracking-tight text-emerald-50/95">Alphanusa Accounting</span>
 		</div>
 
 		<div class="relative mt-9 max-w-110">
@@ -91,12 +91,12 @@
 		</div>
 
 		<div class="relative text-[11.5px] text-emerald-50/50">
-			PT Solusi Tiga Bersama · Hanya untuk penggunaan internal
+			PT Alphanusa Jejaring Inti · Hanya untuk penggunaan internal
 		</div>
 	</div>
 
 	<!-- RIGHT: sign-in -->
-	<div class="flex w-full shrink-0 items-center justify-center overflow-auto bg-white p-10 lg:w-120">
+	<div class="flex w-full shrink-0 items-center justify-center overflow-auto bg-white p-6 sm:p-10 lg:w-120">
 		<div class="animate-nera-pop w-88 max-w-full">
 			<div class="mb-5 flex h-11.5 w-11.5 items-center justify-center rounded-[13px] border border-accent/25 bg-accent/10 text-accent">
 				<Icon name="shield" size={22} />
@@ -179,7 +179,7 @@
 			</button>
 
 			<p class="mt-6 text-center text-[11.5px] leading-relaxed text-neutral-400">
-				Dengan masuk, Anda menyetujui kebijakan penggunaan internal PT Solusi Tiga Bersama.
+				Dengan masuk, Anda menyetujui kebijakan penggunaan internal PT Alphanusa Jejaring Inti.
 			</p>
 		</div>
 	</div>

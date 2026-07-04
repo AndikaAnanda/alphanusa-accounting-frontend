@@ -8,7 +8,7 @@ function isCircle(part: IconPart): part is { cx: number; cy: number; r: number }
 
 export { isCircle };
 
-// Ported 1:1 from the Nera Finance design's icon() path table.
+// Ported 1:1 from the Alphanusa Accounting design's icon() path table.
 export const ICONS: Record<IconName, IconPart[]> = {
 	home: [
 		{ d: 'M3 10.6 12 3.5l9 7.1' },
@@ -142,5 +142,6 @@ export const ICONS: Record<IconName, IconPart[]> = {
 			d: 'M12.6 2.7 21 11.1a1.9 1.9 0 0 1 0 2.7l-6.2 6.2a1.9 1.9 0 0 1-2.7 0L3.7 11.6a1.8 1.8 0 0 1-.5-1.2V4.2A1.5 1.5 0 0 1 4.7 2.7z'
 		},
 		{ cx: 8.4, cy: 7.4, r: 1.1 }
-	]
+	],
+	menu: [{ d: 'M4 6.5h16' }, { d: 'M4 12h16' }, { d: 'M4 17.5h16' }]
 };

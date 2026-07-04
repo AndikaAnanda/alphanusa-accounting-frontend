@@ -3,6 +3,9 @@
 	import Icon from './Icon.svelte';
 	import { navMain, navMaster, navTx } from '$lib/nav';
 
+	let { open = false, onNavigate = () => {} }: { open?: boolean; onNavigate?: () => void } =
+		$props();
+
 	function isActive(href: string) {
 		return page.url.pathname === href;
 	}
@@ -12,7 +15,8 @@
 	{#each items as item (item.href)}
 		<a
 			href={item.href}
-			class="mb-0.5 flex items-center gap-2.5 rounded-[10px] px-3 py-2.25 text-[13.5px] font-medium transition-colors {isActive(
+			onclick={onNavigate}
+			class="mb-0.5 flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-colors sm:py-2.25 {isActive(
 				item.href
 			)
 				? 'bg-accent/10 font-semibold text-accent'
@@ -27,16 +31,30 @@
 	{/each}
 {/snippet}
 
-<aside class="flex h-full w-63 shrink-0 flex-col border-r border-neutral-200 bg-white">
-	<a href="/dashboard" class="flex h-15 shrink-0 items-center gap-2.75 border-b border-neutral-100 px-5">
-		<span class="flex h-7.5 w-7.5 items-center justify-center rounded-[9px] bg-accent shadow-sm">
-			<span class="h-3 w-3 rounded-sm bg-white" style="transform:rotate(45deg)"></span>
-		</span>
-		<span class="flex flex-col leading-tight">
-			<span class="text-base font-bold tracking-tight text-neutral-900">Nera</span>
-			<span class="text-[10px] font-medium tracking-widest text-neutral-400 uppercase">Finance</span>
-		</span>
-	</a>
+<aside
+	class="fixed inset-y-0 left-0 z-40 flex h-full w-71 shrink-0 -translate-x-full flex-col border-r border-neutral-200 bg-white transition-transform duration-200 ease-out sm:w-63 lg:static lg:z-auto lg:translate-x-0 {open
+		? 'translate-x-0'
+		: ''}"
+>
+	<div class="flex h-15 shrink-0 items-center justify-between gap-2.75 border-b border-neutral-100 px-4 sm:px-5">
+		<a href="/dashboard" onclick={onNavigate} class="flex min-w-0 items-center gap-2.75">
+			<span class="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-[9px] bg-accent shadow-sm">
+				<span class="h-3 w-3 rounded-sm bg-white" style="transform:rotate(45deg)"></span>
+			</span>
+			<span class="flex flex-col leading-tight">
+				<span class="text-base font-bold tracking-tight text-neutral-900">Alphanusa</span>
+				<span class="text-[10px] font-medium tracking-widest text-neutral-400 uppercase">Accounting</span>
+			</span>
+		</a>
+		<button
+			type="button"
+			onclick={onNavigate}
+			class="flex h-8 w-8 items-center justify-center rounded-[9px] text-neutral-400 hover:bg-neutral-100 lg:hidden"
+			aria-label="Tutup menu"
+		>
+			<Icon name="close" size={17} />
+		</button>
+	</div>
 
 	<nav class="flex-1 overflow-y-auto px-3 pt-3 pb-2">
 		{@render navGroup(navMain)}

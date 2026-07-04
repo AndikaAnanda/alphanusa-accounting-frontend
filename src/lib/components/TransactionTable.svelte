@@ -102,13 +102,13 @@
 	</div>
 
 	<!-- Toolbar -->
-	<div class="flex flex-wrap items-center gap-2.5 border-b border-neutral-100 px-4 py-3">
-		<div class="relative flex items-center">
+	<div class="flex flex-wrap items-center gap-2.5 border-b border-neutral-100 px-3 py-3 sm:px-4">
+		<div class="relative flex w-full items-center sm:w-auto">
 			<span class="pointer-events-none absolute left-2.5 text-neutral-400"><Icon name="search" size={16} /></span>
 			<input
 				bind:value={query}
 				placeholder={config.search}
-				class="h-9 w-64 rounded-[9px] border border-neutral-200 bg-neutral-50/60 pr-3 pl-8.5 text-[13px] text-neutral-800 outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/15"
+				class="h-9 w-full rounded-[9px] border border-neutral-200 bg-neutral-50/60 pr-3 pl-8.5 text-[13px] text-neutral-800 outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/15 sm:w-64"
 			/>
 		</div>
 		<button
@@ -128,11 +128,11 @@
 			<Icon name="star" size={14} /><span>{config.savedFilter}</span><span class="cursor-pointer text-accent/60"><Icon name="close" size={13} /></span>
 		</div>
 
-		<div class="ml-auto flex items-center gap-2">
-			<span class="text-[12.5px] text-neutral-400">{filtered.length} {config.unit}</span>
+		<div class="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+			<span class="text-[12.5px] whitespace-nowrap text-neutral-400">{filtered.length} {config.unit}</span>
 			<button
 				type="button"
-				class="flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+				class="ml-auto flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50 sm:ml-0"
 			>
 				<Icon name="columns" size={15} class="text-neutral-400" />Kolom
 			</button>
@@ -147,10 +147,10 @@
 	</div>
 
 	{#if selectedCount > 0}
-		<div class="flex items-center gap-3.5 border-b border-accent/25 bg-accent/10 px-4.5 py-2.5">
+		<div class="flex flex-wrap items-center gap-3 border-b border-accent/25 bg-accent/10 px-3.5 py-2.5 sm:gap-3.5 sm:px-4.5">
 			<span class="text-[13px] font-semibold text-accent">{selectedCount} dipilih</span>
 			<span class="text-[13px] text-neutral-600">Total {selectedTotal}</span>
-			<div class="ml-auto flex gap-2">
+			<div class="flex flex-wrap gap-2 sm:ml-auto">
 				<button type="button" class="h-8 rounded-lg border border-accent/25 bg-white px-3 text-xs font-medium text-neutral-700">Catat pembayaran</button>
 				<button type="button" class="h-8 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-700">Ekspor</button>
 				<button type="button" class="h-8 rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-red-600">Hapus</button>
@@ -251,7 +251,7 @@
 		</table>
 	</div>
 
-	<div class="flex items-center justify-between border-t border-neutral-100 px-4.5 py-3">
+	<div class="flex flex-col items-start gap-2.5 border-t border-neutral-100 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4.5">
 		<span class="text-[12.5px] text-neutral-400"
 			>Menampilkan <b class="text-neutral-600">1–{filtered.length}</b> dari <b class="text-neutral-600">{filtered.length}</b> {config.unit}</span
 		>

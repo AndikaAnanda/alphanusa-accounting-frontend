@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Kontak · Nera Finance</title>
+	<title>Kontak · Alphanusa Accounting</title>
 </svelte:head>
 
 <DataPageView config={data.config} />

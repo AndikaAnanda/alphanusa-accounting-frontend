@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Biaya · Nera Finance</title>
+	<title>Biaya · Alphanusa Accounting</title>
 </svelte:head>
 
 <TransactionPageView config={data.config} />

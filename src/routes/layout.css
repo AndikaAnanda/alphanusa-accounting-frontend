@@ -6,7 +6,7 @@
 	--font-mono:
 		'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
 
-	/* Nera Finance brand accent (configurable per-tenant in the future) */
+	/* Alphanusa Accounting brand accent (configurable per-tenant in the future) */
 	--color-accent: #2f6bff;
 	--color-accent-content: #ffffff;
 

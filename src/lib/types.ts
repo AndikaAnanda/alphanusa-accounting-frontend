@@ -33,7 +33,8 @@ export type IconName =
 	| 'lock'
 	| 'eye'
 	| 'shield'
-	| 'tag';
+	| 'tag'
+	| 'menu';
 
 export type BadgeTone = 'neutral' | 'blue' | 'green' | 'amber' | 'red';
 

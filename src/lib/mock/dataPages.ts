@@ -107,7 +107,7 @@ export function kasbankMock(): DataPageConfig {
 		secondaryIcon: 'status',
 		hasTabs: false,
 		tabs: [],
-		summaryGrid: 'grid-cols-4',
+		summaryGrid: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',
 		summary: [
 			{ label: 'Saldo kas & bank', value: f(371250000), sub: '4 akun', bar: '#2f6bff' },
 			{ label: 'Pemasukan 30 hari', value: f(128400000), sub: '42 transaksi', bar: '#16794f' },
@@ -165,7 +165,7 @@ export function kontakMock(): DataPageConfig {
 		secondaryIcon: 'download',
 		hasTabs: true,
 		tabs: [{ label: 'Pelanggan' }, { label: 'Supplier' }, { label: 'Karyawan' }, { label: 'Semua' }],
-		summaryGrid: 'grid-cols-3',
+		summaryGrid: 'grid-cols-1 sm:grid-cols-3',
 		summary: [
 			{ label: 'Piutang belum dibayar', value: f(147200000), sub: '12 faktur', bar: '#d5b06b' },
 			{ label: 'Piutang jatuh tempo', value: f(38900000), sub: '5 faktur', bar: '#c0392b' },
@@ -237,7 +237,7 @@ export function produkMock(): DataPageConfig {
 		secondaryIcon: 'download',
 		hasTabs: true,
 		tabs: [{ label: 'Barang & jasa' }, { label: 'Gudang' }, { label: 'Aturan harga' }],
-		summaryGrid: 'grid-cols-4',
+		summaryGrid: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',
 		summary: [
 			{ label: 'Total produk', value: '128', sub: '112 barang · 16 jasa', bar: '#2f6bff' },
 			{ label: 'Stok segera habis', value: '9', sub: '≤ 15 unit', bar: '#d5b06b' },
@@ -296,7 +296,7 @@ export function asetMock(): DataPageConfig {
 		secondaryIcon: 'download',
 		hasTabs: true,
 		tabs: [{ label: 'Aset aktif' }, { label: 'Aset tertunda' }, { label: 'Dijual/dilepas' }, { label: 'Penyusutan' }],
-		summaryGrid: 'grid-cols-3',
+		summaryGrid: 'grid-cols-1 sm:grid-cols-3',
 		summary: [
 			{ label: 'Total biaya perolehan', value: f(892000000), sub: '8 aset', bar: '#2f6bff' },
 			{ label: 'Akumulasi penyusutan', value: f(214600000), sub: 'tahun berjalan', bar: '#d5b06b' },
@@ -369,7 +369,7 @@ export function akunMock(): DataPageConfig {
 		secondaryIcon: 'journal',
 		hasTabs: false,
 		tabs: [],
-		summaryGrid: 'grid-cols-4',
+		summaryGrid: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',
 		summary: [
 			{ label: 'Total Aset', value: f(1284500000), sub: 'per hari ini', bar: '#2f6bff' },
 			{ label: 'Total Kewajiban', value: f(342100000), sub: 'per hari ini', bar: '#d5b06b' },

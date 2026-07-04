@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Pembelian · Nera Finance</title>
+	<title>Pembelian · Alphanusa Accounting</title>
 </svelte:head>
 
 <TransactionPageView config={data.config} />

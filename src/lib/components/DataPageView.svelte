@@ -38,13 +38,13 @@
 	}
 </script>
 
-<div class="mx-auto max-w-[1440px] px-7 pt-6 pb-10">
+<div class="mx-auto max-w-[1440px] px-4 pt-5 pb-8 sm:px-6 sm:pt-6 sm:pb-10 lg:px-7">
 	<div class="mb-5 flex flex-wrap items-start justify-between gap-4">
 		<div>
-			<h1 class="mb-1 text-[23px] font-bold tracking-tight text-neutral-900">{config.title}</h1>
+			<h1 class="mb-1 text-xl font-bold tracking-tight text-neutral-900 sm:text-[23px]">{config.title}</h1>
 			<p class="text-[13.5px] text-neutral-500">{config.subtitle}</p>
 		</div>
-		<div class="flex gap-2">
+		<div class="flex flex-wrap gap-2">
 			{#if config.secondaryLabel}
 				<button
 					type="button"
@@ -98,13 +98,13 @@
 			</div>
 		{/if}
 
-		<div class="flex flex-wrap items-center gap-2.5 border-b border-neutral-100 px-4 py-3">
-			<div class="relative flex items-center">
+		<div class="flex flex-wrap items-center gap-2.5 border-b border-neutral-100 px-3 py-3 sm:px-4">
+			<div class="relative flex w-full items-center sm:w-auto">
 				<span class="pointer-events-none absolute left-2.5 text-neutral-400"><Icon name="search" size={16} /></span>
 				<input
 					bind:value={query}
 					placeholder={config.search}
-					class="h-9 w-64 rounded-[9px] border border-neutral-200 bg-neutral-50/60 pr-3 pl-8.5 text-[13px] text-neutral-800 outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/15"
+					class="h-9 w-full rounded-[9px] border border-neutral-200 bg-neutral-50/60 pr-3 pl-8.5 text-[13px] text-neutral-800 outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/15 sm:w-64"
 				/>
 			</div>
 			<button
@@ -113,17 +113,17 @@
 			>
 				<Icon name="filter" size={15} class="text-neutral-400" />Filter
 			</button>
-			<div class="ml-auto flex items-center gap-2">
-				<span class="text-[12.5px] text-neutral-400">{rowCount} {config.unit}</span>
+			<div class="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
+				<span class="text-[12.5px] whitespace-nowrap text-neutral-400">{rowCount} {config.unit}</span>
 				<button
 					type="button"
-					class="flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+					class="ml-auto flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50 sm:ml-0"
 				>
 					<Icon name="columns" size={15} class="text-neutral-400" />Kolom
 				</button>
 				<button
 					type="button"
-					class="flex h-9 w-9 items-center justify-center rounded-[9px] border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
+					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
 					aria-label="Ekspor"
 				>
 					<Icon name="download" size={16} />
@@ -132,9 +132,9 @@
 		</div>
 
 		{#if config.selectable && selectedCount > 0}
-			<div class="flex items-center gap-3.5 border-b border-accent/25 bg-accent/10 px-4.5 py-2.5">
+			<div class="flex flex-wrap items-center gap-3 border-b border-accent/25 bg-accent/10 px-3.5 py-2.5 sm:gap-3.5 sm:px-4.5">
 				<span class="text-[13px] font-semibold text-accent">{selectedCount} dipilih</span>
-				<div class="ml-auto flex gap-2">
+				<div class="flex flex-wrap gap-2 sm:ml-auto">
 					<button type="button" class="h-8 rounded-lg border border-accent/25 bg-white px-3 text-xs font-medium text-neutral-700">Tambah tag</button>
 					<button type="button" class="h-8 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-700">Ekspor</button>
 					<button type="button" class="h-8 rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-red-600">Hapus</button>
@@ -145,7 +145,7 @@
 
 		<DataTable columns={config.columns} rows={filteredRows} selectable={config.selectable} bind:selected />
 
-		<div class="flex items-center justify-between border-t border-neutral-100 px-4.5 py-3">
+		<div class="flex flex-col items-start gap-2.5 border-t border-neutral-100 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4.5">
 			<span class="text-[12.5px] text-neutral-400"
 				>Menampilkan <b class="text-neutral-600">1–{rowCount}</b> dari <b class="text-neutral-600">{rowCount}</b> {config.unit}</span
 			>

@@ -19,16 +19,16 @@
 </script>
 
 <svelte:head>
-	<title>Dashboard · Nera Finance</title>
+	<title>Dashboard · Alphanusa Accounting</title>
 </svelte:head>
 
-<div class="mx-auto max-w-[1360px] px-7 pt-6 pb-10">
+<div class="mx-auto max-w-[1360px] px-4 pt-5 pb-8 sm:px-6 sm:pt-6 sm:pb-10 lg:px-7">
 	<div class="mb-5.5 flex flex-wrap items-end justify-between gap-4">
 		<div>
-			<h1 class="mb-1 text-[23px] font-bold tracking-tight text-neutral-900">Ringkasan Keuangan</h1>
+			<h1 class="mb-1 text-xl font-bold tracking-tight text-neutral-900 sm:text-[23px]">Ringkasan Keuangan</h1>
 			<p class="text-[13.5px] text-neutral-500">Periode Juli 2026 · diperbarui hari ini, 09:24 WIB</p>
 		</div>
-		<div class="flex gap-2">
+		<div class="flex flex-wrap gap-2">
 			<button
 				type="button"
 				class="flex h-9.5 items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
@@ -58,8 +58,8 @@
 
 	<div class="grid grid-cols-1 items-start gap-4 xl:grid-cols-[1.62fr_1fr]">
 		<div class="flex flex-col gap-4">
-			<div class="rounded-2xl border border-neutral-200 bg-white p-5 pb-3 shadow-sm">
-				<div class="mb-1.5 flex items-start justify-between">
+			<div class="rounded-2xl border border-neutral-200 bg-white p-4 pb-3 shadow-sm sm:p-5">
+				<div class="mb-1.5 flex flex-wrap items-start justify-between gap-y-2">
 					<div>
 						<h3 class="mb-0.5 text-[15px] font-semibold text-neutral-900">Pendapatan vs Beban</h3>
 						<p class="text-[12.5px] text-neutral-400">6 bulan terakhir · dalam juta rupiah</p>
@@ -76,8 +76,8 @@
 				<TrendChart series={d.trend} />
 			</div>
 
-			<div class="rounded-2xl border border-neutral-200 bg-white p-5 pb-3 shadow-sm">
-				<div class="mb-1.5 flex items-start justify-between">
+			<div class="rounded-2xl border border-neutral-200 bg-white p-4 pb-3 shadow-sm sm:p-5">
+				<div class="mb-1.5 flex flex-wrap items-start justify-between gap-y-2">
 					<div>
 						<h3 class="mb-0.5 text-[15px] font-semibold text-neutral-900">Arus Kas</h3>
 						<p class="text-[12.5px] text-neutral-400">Uang masuk vs keluar · dalam juta rupiah</p>
@@ -145,12 +145,14 @@
 	</div>
 
 	<div class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
-		<div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4.25">
+		<div class="flex items-center justify-between border-b border-neutral-100 px-3.5 py-3.5 sm:px-5 sm:py-4.25">
 			<h3 class="text-[15px] font-semibold text-neutral-900">Transaksi Terbaru</h3>
-			<a href="/pembelian" class="text-[12.5px] font-semibold text-accent">Lihat semua transaksi</a>
+			<a href="/pembelian" class="text-[12.5px] font-semibold text-accent">Lihat semua</a>
 		</div>
 		{#each d.recentTx as t (t.title)}
-			<div class="flex items-center gap-3.5 border-b border-neutral-50 px-5 py-3.25 last:border-b-0 hover:bg-neutral-50/60">
+			<div
+				class="flex flex-wrap items-center gap-3 border-b border-neutral-50 px-3.5 py-3 last:border-b-0 hover:bg-neutral-50/60 sm:flex-nowrap sm:gap-3.5 sm:px-5 sm:py-3.25"
+			>
 				<span
 					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] {t.tone === 'accent'
 						? 'bg-accent/10 text-accent'
@@ -161,15 +163,17 @@
 					<Icon name={t.icon} size={16} />
 				</span>
 				<div class="min-w-0 flex-1">
-					<div class="text-[13.5px] font-semibold text-neutral-800">{t.title}</div>
-					<div class="text-xs text-neutral-400">{t.meta}</div>
+					<div class="truncate text-[13.5px] font-semibold text-neutral-800">{t.title}</div>
+					<div class="truncate text-xs text-neutral-400">{t.meta}</div>
 				</div>
-				<Badge text={t.status} tone={statusTone[t.status] ?? 'neutral'} />
-				<div class="min-w-[130px] text-right">
-					<div class="text-[13.5px] font-bold tabular-nums {t.amtPositive ? 'text-emerald-700' : 'text-red-600'}">
-						{t.amount}
+				<div class="ml-auto flex items-center gap-3 sm:ml-0 sm:contents">
+					<Badge text={t.status} tone={statusTone[t.status] ?? 'neutral'} />
+					<div class="text-right sm:min-w-32.5">
+						<div class="text-[13.5px] font-bold tabular-nums {t.amtPositive ? 'text-emerald-700' : 'text-red-600'}">
+							{t.amount}
+						</div>
+						<div class="text-[11.5px] text-neutral-400">{t.date}</div>
 					</div>
-					<div class="text-[11.5px] text-neutral-400">{t.date}</div>
 				</div>
 			</div>
 		{/each}

@@ -4,7 +4,7 @@
 </script>
 
 <svelte:head>
-	<title>Daftar Akun · Nera Finance</title>
+	<title>Daftar Akun · Alphanusa Accounting</title>
 </svelte:head>
 
 <DataPageView config={data.config} />

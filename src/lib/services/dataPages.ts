@@ -1,4 +1,5 @@
 import { api } from '$lib/api';
+import { USE_MOCK_API } from '$lib/config';
 import { akunMock, asetMock, kasbankMock, kontakMock, produkMock } from '$lib/mock/dataPages';
 import type { DataPageConfig } from '$lib/types';
 
@@ -13,6 +14,7 @@ const MOCKS: Record<DataPageType, () => DataPageConfig> = {
 };
 
 export async function fetchDataPage(type: DataPageType): Promise<DataPageConfig> {
+	if (USE_MOCK_API) return MOCKS[type]();
 	try {
 		const { data } = await api.get<DataPageConfig>(`/${type}`);
 		return data;

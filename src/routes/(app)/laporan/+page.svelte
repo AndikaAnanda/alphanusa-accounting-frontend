@@ -24,16 +24,16 @@
 </script>
 
 <svelte:head>
-	<title>Laporan · Nera Finance</title>
+	<title>Laporan · Alphanusa Accounting</title>
 </svelte:head>
 
-<div class="mx-auto max-w-[1200px] px-7 pt-6 pb-11">
+<div class="mx-auto max-w-[1200px] px-4 pt-5 pb-9 sm:px-6 sm:pt-6 sm:pb-11 lg:px-7">
 	<div class="mb-5 flex flex-wrap items-start justify-between gap-4">
 		<div>
-			<h1 class="mb-1 text-[23px] font-bold tracking-tight text-neutral-900">Laporan</h1>
+			<h1 class="mb-1 text-xl font-bold tracking-tight text-neutral-900 sm:text-[23px]">Laporan</h1>
 			<p class="text-[13.5px] text-neutral-500">Semua laporan keuangan dalam satu tempat</p>
 		</div>
-		<div class="flex gap-2">
+		<div class="flex flex-wrap gap-2">
 			<button
 				type="button"
 				class="flex h-9.5 items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"

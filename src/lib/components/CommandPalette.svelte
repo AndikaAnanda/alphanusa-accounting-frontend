@@ -55,16 +55,16 @@
 
 {#if palette.open}
 	<div
-		class="animate-nera-fade fixed inset-0 z-100 flex justify-center bg-neutral-900/35 pt-[12vh] backdrop-blur-[2px]"
+		class="animate-nera-fade fixed inset-0 z-100 flex justify-center bg-neutral-900/35 pt-[6vh] backdrop-blur-[2px] sm:pt-[12vh]"
 		onclick={() => palette.close()}
 		role="presentation"
 	>
 		<div
-			class="animate-nera-pop h-fit w-[600px] max-w-[92vw] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl"
+			class="animate-nera-pop h-fit w-[600px] max-w-[94vw] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl sm:max-w-[92vw]"
 			onclick={(e) => e.stopPropagation()}
 			role="presentation"
 		>
-			<div class="flex items-center gap-3 border-b border-neutral-100 px-4.5 py-3.5">
+			<div class="flex items-center gap-3 border-b border-neutral-100 px-3.5 py-3 sm:px-4.5 sm:py-3.5">
 				<span class="text-neutral-400"><Icon name="search" size={18} /></span>
 				<input
 					bind:this={inputEl}
@@ -97,7 +97,7 @@
 			<div class="flex items-center gap-4 border-t border-neutral-100 bg-neutral-50 px-4.5 py-2.5">
 				<span class="text-[11.5px] text-neutral-400">↑↓ navigasi</span>
 				<span class="text-[11.5px] text-neutral-400">↵ pilih</span>
-				<span class="ml-auto text-[11.5px] text-neutral-400">Nera Command</span>
+				<span class="ml-auto text-[11.5px] text-neutral-400">Alphanusa Command</span>
 			</div>
 		</div>
 	</div>
