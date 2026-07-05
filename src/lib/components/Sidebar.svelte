@@ -74,8 +74,8 @@
 				AK
 			</span>
 			<div class="min-w-0 flex-1 leading-tight">
-				<div class="truncate text-[13px] font-semibold text-neutral-800">Andhika Kartika</div>
-				<div class="truncate text-[11.5px] text-neutral-400">Manager Finance</div>
+				<div class="truncate text-[13px] font-semibold text-neutral-800">Andika Ananda</div>
+				<div class="truncate text-[11.5px] text-neutral-400">Admin</div>
 			</div>
 			<span class="text-neutral-300"><Icon name="dots" size={16} /></span>
 		</div>

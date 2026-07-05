@@ -91,7 +91,7 @@
 				class="-mb-px flex items-center gap-1.5 border-b-2 px-3 py-2.5 text-[13.5px] whitespace-nowrap {activeTab ===
 				i
 					? 'border-accent font-semibold text-accent'
-					: 'border-transparent font-medium text-neutral-500'}"
+					: 'border-transparent font-medium text-neutral-500 cursor-pointer'}"
 			>
 				{tab.label}
 				{#if tab.count}
@@ -113,13 +113,13 @@
 		</div>
 		<button
 			type="button"
-			class="flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+			class="flex h-9 cursor-pointer items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
 		>
 			<Icon name="status" size={15} class="text-neutral-400" />Semua status<Icon name="chevron" size={15} class="text-neutral-400" />
 		</button>
 		<button
 			type="button"
-			class="flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+			class="flex h-9 cursor-pointer items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
 		>
 			<Icon name="filter" size={15} class="text-neutral-400" />Filter
 		</button>

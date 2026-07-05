@@ -55,12 +55,12 @@
 
 {#if palette.open}
 	<div
-		class="animate-nera-fade fixed inset-0 z-100 flex justify-center bg-neutral-900/35 pt-[6vh] backdrop-blur-[2px] sm:pt-[12vh]"
+		class="animate-alphanusa-fade fixed inset-0 z-100 flex justify-center bg-neutral-900/35 pt-[6vh] backdrop-blur-[2px] sm:pt-[12vh]"
 		onclick={() => palette.close()}
 		role="presentation"
 	>
 		<div
-			class="animate-nera-pop h-fit w-[600px] max-w-[94vw] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl sm:max-w-[92vw]"
+			class="animate-alphanusa-pop h-fit w-[600px] max-w-[94vw] overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-2xl sm:max-w-[92vw]"
 			onclick={(e) => e.stopPropagation()}
 			role="presentation"
 		>

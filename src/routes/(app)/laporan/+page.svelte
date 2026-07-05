@@ -56,7 +56,7 @@
 				onclick={() => selectTab(tab.id)}
 				class="-mb-px border-b-2 px-0.5 py-3 text-[13.5px] whitespace-nowrap {activeTab === tab.id
 					? 'border-accent font-semibold text-accent'
-					: 'border-transparent font-medium text-neutral-500'}"
+					: 'border-transparent font-medium text-neutral-500 cursor-pointer'}"
 			>
 				{tab.label}
 			</button>

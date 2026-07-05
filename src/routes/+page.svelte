@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 	import Icon from '$lib/components/Icon.svelte';
-	import CashflowChart from '$lib/components/charts/CashflowChart.svelte';
+	import HeroDemo from '$lib/components/HeroDemo.svelte';
 
 	let signing = $state(false);
 	let showPassword = $state(false);
@@ -11,12 +11,6 @@
 		signing = true;
 		setTimeout(() => goto('/dashboard'), 350);
 	}
-
-	const previewSeries = {
-		months: ['Feb', 'Mar', 'Apr', 'Mei', 'Jun', 'Jul'],
-		a: [286, 332, 305, 388, 364, 429],
-		b: [198, 224, 240, 271, 255, 336]
-	};
 </script>
 
 <svelte:head>
@@ -24,80 +18,65 @@
 </svelte:head>
 
 <div class="flex h-screen w-full overflow-hidden bg-white">
-	<!-- LEFT: hero / product preview -->
+	<!-- LEFT: hero / animated product demo -->
 	<div
 		class="relative hidden min-w-0 flex-1 flex-col overflow-hidden p-11 lg:flex"
-		style="background:radial-gradient(120% 80% at 18% 0%, #1e2732 0%, #151c25 55%, #0e141b 100%)"
+		style="background:radial-gradient(120% 90% at 15% -5%, #223047 0%, #161d29 50%, #0c1119 100%)"
 	>
+		<!-- soft dotted texture -->
 		<div
-			class="pointer-events-none absolute -top-35 -right-30 h-105 w-105 rounded-full"
-			style="background:radial-gradient(circle, rgba(255,255,255,.06), transparent 70%)"
+			class="pointer-events-none absolute inset-0 opacity-[0.18]"
+			style="background-image:radial-gradient(rgba(255,255,255,.14) 1px, transparent 1.4px);background-size:22px 22px"
+		></div>
+		<!-- pulsing glow orbs -->
+		<div
+			class="animate-alphanusa-glow pointer-events-none absolute -top-35 -right-28 h-105 w-105 rounded-full"
+			style="background:radial-gradient(circle, rgba(47,107,255,.28), transparent 70%)"
 		></div>
 		<div
-			class="pointer-events-none absolute -bottom-40 -left-25 h-95 w-95 rounded-full"
-			style="background:radial-gradient(circle, rgba(255,255,255,.04), transparent 70%)"
+			class="animate-alphanusa-glow pointer-events-none absolute -bottom-44 -left-24 h-95 w-95 rounded-full"
+			style="background:radial-gradient(circle, rgba(56,189,248,.16), transparent 70%);animation-delay:-3s"
+		></div>
+		<!-- accent aurora behind the card -->
+		<div
+			class="pointer-events-none absolute top-1/2 left-1/2 h-[420px] w-[520px] -translate-x-1/2 -translate-y-[38%] rounded-full blur-3xl"
+			style="background:radial-gradient(closest-side, rgba(47,107,255,.22), transparent 72%)"
 		></div>
 
 		<div class="relative flex items-center gap-2.75">
-			<span class="flex h-8 w-8 items-center justify-center rounded-[9px] bg-accent shadow-[0_2px_10px_rgba(47,107,255,.5)]">
-				<span class="h-3.25 w-3.25 rounded-sm bg-white" style="transform:rotate(45deg)"></span>
+			<span class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-accent shadow-[0_4px_18px_rgba(47,107,255,.55)]">
+				<span class="h-3.5 w-3.5 rounded-sm bg-white" style="transform:rotate(45deg)"></span>
 			</span>
-			<span class="text-base font-bold tracking-tight text-emerald-50/95">Alphanusa Accounting</span>
+			<span class="text-[17px] font-bold tracking-tight text-white">Alphanusa Accounting</span>
 		</div>
 
-		<div class="relative mt-9 max-w-110">
-			<h1 class="text-[38px] leading-[1.1] font-bold tracking-tight text-balance text-neutral-50">
-				Ruang kerja finance perusahaan Anda.
+		<div class="relative mt-10 max-w-115">
+			<span
+				class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11.5px] font-medium text-emerald-50/80 backdrop-blur-sm"
+			>
+				<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Otomatis · real-time
+			</span>
+			<h1 class="text-[42px] leading-[1.05] font-bold tracking-tight text-balance text-white">
+				Ruang kerja finance
+				<span
+					class="bg-linear-to-r from-sky-300 via-accent to-indigo-400 bg-clip-text text-transparent"
+					style="-webkit-text-fill-color:transparent">perusahaan Anda.</span
+				>
 			</h1>
 		</div>
 
-		<div class="relative mt-8.5 flex min-h-0 flex-1 items-center justify-center">
-			<div
-				class="animate-nera-float animate-nera-pop w-full max-w-[560px] overflow-hidden rounded-2xl border border-white/15 bg-white shadow-2xl"
-			>
-				<div class="flex h-9.5 items-center gap-1.75 border-b border-neutral-200 bg-neutral-100 px-3.5">
-					<span class="h-2.25 w-2.25 rounded-full bg-red-300"></span>
-					<span class="h-2.25 w-2.25 rounded-full bg-amber-300"></span>
-					<span class="h-2.25 w-2.25 rounded-full bg-emerald-300"></span>
-					<span class="ml-2.5 text-[11px] font-semibold text-neutral-500">Ringkasan Keuangan · Juli 2026</span>
-				</div>
-				<div class="p-4">
-					<div class="mb-3 grid grid-cols-3 gap-2.5">
-						<div class="rounded-[10px] border border-neutral-200 p-2.75">
-							<div class="mb-1.5 text-[9.5px] text-neutral-400">Penjualan</div>
-							<div class="text-sm font-bold text-neutral-900 tabular-nums">Rp 428,7jt</div>
-							<div class="mt-1 text-[9px] font-semibold text-emerald-700">▲ 12,4%</div>
-						</div>
-						<div class="rounded-[10px] border border-neutral-200 p-2.75">
-							<div class="mb-1.5 text-[9.5px] text-neutral-400">Pembelian</div>
-							<div class="text-sm font-bold text-neutral-900 tabular-nums">Rp 261,3jt</div>
-							<div class="mt-1 text-[9px] font-semibold text-neutral-400">▲ 5,1%</div>
-						</div>
-						<div class="rounded-[10px] border border-neutral-200 p-2.75">
-							<div class="mb-1.5 text-[9.5px] text-neutral-400">Laba Bersih</div>
-							<div class="text-sm font-bold text-neutral-900 tabular-nums">Rp 92,5jt</div>
-							<div class="mt-1 text-[9px] font-semibold text-emerald-700">▲ 18,0%</div>
-						</div>
-					</div>
-					<div class="rounded-[10px] border border-neutral-200 p-3">
-						<div class="mb-2.5 flex justify-between">
-							<span class="text-[10.5px] font-semibold text-neutral-800">Pendapatan vs Beban</span>
-							<span class="text-[9.5px] text-neutral-400">6 bulan</span>
-						</div>
-						<CashflowChart series={previewSeries} />
-					</div>
-				</div>
-			</div>
+		<div class="relative mt-8 flex min-h-0 flex-1 items-center justify-center">
+			<HeroDemo />
 		</div>
 
-		<div class="relative text-[11.5px] text-emerald-50/50">
+		<div class="relative text-[11.5px] text-emerald-50/45">
 			PT Alphanusa Jejaring Inti · Hanya untuk penggunaan internal
 		</div>
 	</div>
 
 	<!-- RIGHT: sign-in -->
 	<div class="flex w-full shrink-0 items-center justify-center overflow-auto bg-white p-6 sm:p-10 lg:w-120">
-		<div class="animate-nera-pop w-88 max-w-full">
+		<div class="animate-alphanusa-pop w-88 max-w-full">
 			<div class="mb-5 flex h-11.5 w-11.5 items-center justify-center rounded-[13px] border border-accent/25 bg-accent/10 text-accent">
 				<Icon name="shield" size={22} />
 			</div>
@@ -152,11 +131,11 @@
 
 				<button
 					type="submit"
-					class="flex h-12 w-full items-center justify-center gap-2.25 rounded-xl bg-accent text-[14.5px] font-semibold text-white shadow-[0_4px_14px_rgba(47,107,255,.3)] hover:brightness-105 disabled:opacity-80"
+					class="flex h-12 w-full cursor-pointer items-center justify-center gap-2.25 rounded-xl bg-accent text-[14.5px] font-semibold text-white shadow-[0_4px_14px_rgba(47,107,255,.3)] hover:brightness-105 disabled:opacity-80"
 					disabled={signing}
 				>
 					{#if signing}
-						<span class="animate-nera-spin h-3.75 w-3.75 rounded-full border-2 border-white/40 border-t-white"></span>
+						<span class="animate-alphanusa-spin h-3.75 w-3.75 rounded-full border-2 border-white/40 border-t-white"></span>
 						Menyiapkan workspace…
 					{:else}
 						Masuk ke Dashboard
@@ -173,7 +152,7 @@
 			<button
 				type="button"
 				onclick={enterApp}
-				class="h-11.5 w-full rounded-xl border border-neutral-200 bg-white text-[13.5px] font-medium text-neutral-700 hover:bg-neutral-50"
+				class="h-11.5 w-full cursor-pointer rounded-xl border border-neutral-200 bg-white text-[13.5px] font-medium text-neutral-700 hover:bg-neutral-50"
 			>
 				Masuk dengan SSO perusahaan
 			</button>
