@@ -34,7 +34,12 @@ export type IconName =
 	| 'eye'
 	| 'shield'
 	| 'tag'
-	| 'menu';
+	| 'menu'
+	| 'table'
+	| 'user'
+	| 'logout'
+	| 'expand'
+	| 'collapse';
 
 export type BadgeTone = 'neutral' | 'blue' | 'green' | 'amber' | 'red';
 
@@ -53,6 +58,8 @@ export interface CellText {
 	weight?: number;
 	mono?: boolean;
 	color?: string;
+	/** Raw value used for sorting (falls back to `text` when absent). */
+	sort?: string | number;
 }
 
 export interface CellBadge {
@@ -68,11 +75,13 @@ export interface TableColumn {
 	key: string;
 	label: string;
 	align?: 'left' | 'right';
+	sortable?: boolean;
 }
 
 export interface DataRow {
 	id: string;
 	group?: string;
+	href?: string;
 	searchable: string;
 	cells: Cell[];
 }
@@ -177,10 +186,59 @@ export interface RecentTx {
 	tone: 'accent' | 'neutral' | 'blue';
 }
 
-export interface ChartSeries {
-	months: string[];
-	a: number[];
-	b: number[];
+export type PeriodGranularity = 'harian' | 'mingguan' | 'bulanan' | 'kuartalan' | 'tahunan';
+
+export interface PeriodOption {
+	value: PeriodGranularity;
+	label: string;
+}
+
+export interface FilterTag {
+	id: string;
+	label: string;
+}
+
+export interface ChartFilterState {
+	period: PeriodGranularity;
+	tagIds: string[];
+}
+
+export interface SeriesDef {
+	key: string;
+	label: string;
+	color: string;
+}
+
+export interface MultiSeriesPoint {
+	label: string;
+	values: number[];
+}
+
+export interface MultiSeriesChart {
+	seriesDefs: SeriesDef[];
+	unit?: string;
+	pointsByPeriod: Record<PeriodGranularity, MultiSeriesPoint[]>;
+}
+
+export interface ArAgingBucket {
+	count: number;
+	total: number;
+}
+
+export interface ArApSummary {
+	title: string;
+	href: string;
+	belum: ArAgingBucket;
+	telat: ArAgingBucket;
+	lunas: ArAgingBucket;
+}
+
+export interface MonitoredAccount {
+	code: string;
+	name: string;
+	monthTotal: number;
+	yearTotal: number;
+	href: string;
 }
 
 export interface DashboardData {
@@ -190,8 +248,13 @@ export interface DashboardData {
 	aging: AgingItem[];
 	topExpense: ExpenseItem[];
 	recentTx: RecentTx[];
-	trend: ChartSeries;
-	cashflow: ChartSeries;
+	cashflowChart: MultiSeriesChart;
+	profitLossChart: MultiSeriesChart;
+	arKasChart: MultiSeriesChart;
+	arApSummary: ArApSummary[];
+	monitoredAccounts: MonitoredAccount[];
+	tags: FilterTag[];
+	periodOptions: PeriodOption[];
 }
 
 export interface ReportItem {
@@ -199,9 +262,40 @@ export interface ReportItem {
 	desc: string;
 	icon: IconName;
 	isExport: boolean;
+	slug: string;
 }
 
 export interface ReportTab {
 	id: string;
 	label: string;
+}
+
+export interface ReportPeriodPreset {
+	id: string;
+	label: string;
+}
+
+export type CompareBasis = 'mingguan' | 'bulanan' | 'triwulan' | 'semi-tahunan' | 'tahunan';
+
+export interface CompareBasisOption {
+	value: CompareBasis;
+	label: string;
+}
+
+export interface AccountDepthOption {
+	value: number;
+	label: string;
+}
+
+export interface ReportDetailData {
+	title: string;
+	desc: string;
+	periodPresets: ReportPeriodPreset[];
+	defaultPeriodId: string;
+	compareBasisOptions: CompareBasisOption[];
+	depthOptions: AccountDepthOption[];
+	baseColumns: TableColumn[];
+	rowsByDepth: Record<number, DataRow[]>;
+	compareColumnsByBasis: Record<CompareBasis, TableColumn[]>;
+	compareRowsByDepthAndBasis: Record<CompareBasis, Record<number, DataRow[]>>;
 }

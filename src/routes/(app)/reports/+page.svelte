@@ -76,13 +76,22 @@
 					</div>
 				</div>
 				<div class="mt-auto pl-12.75">
-					<button
-						type="button"
-						class="inline-flex h-8.5 items-center gap-1.75 rounded-[9px] border border-neutral-200 bg-white px-3.5 text-[12.5px] font-semibold text-accent hover:bg-neutral-50"
-					>
-						{#if it.isExport}<Icon name="download" size={14} />{/if}
-						{it.isExport ? 'Ekspor laporan' : 'Lihat laporan'}
-					</button>
+					{#if it.isExport}
+						<button
+							type="button"
+							class="inline-flex h-8.5 cursor-pointer items-center gap-1.75 rounded-[9px] border border-neutral-200 bg-white px-3.5 text-[12.5px] font-semibold text-accent transition-colors duration-150 hover:bg-neutral-50"
+						>
+							<Icon name="download" size={14} />
+							Ekspor laporan
+						</button>
+					{:else}
+						<a
+							href="/reports/{it.slug}"
+							class="inline-flex h-8.5 cursor-pointer items-center gap-1.75 rounded-[9px] border border-neutral-200 bg-white px-3.5 text-[12.5px] font-semibold text-accent transition-colors duration-150 hover:bg-neutral-50"
+						>
+							Lihat laporan
+						</a>
+					{/if}
 				</div>
 			</div>
 		{/each}

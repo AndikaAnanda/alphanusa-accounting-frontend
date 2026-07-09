@@ -13,11 +13,11 @@
 
 	const navCmds: Cmd[] = allNav.map((n) => ({ label: n.label, icon: n.icon, href: n.href }));
 	const actionCmds: Cmd[] = [
-		{ label: 'Buat faktur penjualan', icon: 'sales', href: '/penjualan' },
-		{ label: 'Buat pembelian baru', icon: 'cart', href: '/pembelian' },
-		{ label: 'Catat biaya', icon: 'wallet', href: '/biaya' },
-		{ label: 'Transfer kas', icon: 'transfer', href: '/kas-bank' },
-		{ label: 'Buat jurnal umum', icon: 'journal', href: '/akun' }
+		{ label: 'Buat faktur penjualan', icon: 'sales', href: '/sales' },
+		{ label: 'Buat pembelian baru', icon: 'cart', href: '/purchases' },
+		{ label: 'Catat biaya', icon: 'wallet', href: '/expenses' },
+		{ label: 'Transfer kas', icon: 'transfer', href: '/cash-bank' },
+		{ label: 'Buat jurnal umum', icon: 'journal', href: '/accounts' }
 	];
 
 	function filterCmds(list: Cmd[], q: string) {

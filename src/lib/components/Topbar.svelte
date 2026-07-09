@@ -1,12 +1,22 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import Icon from './Icon.svelte';
+	import Popover from './Popover.svelte';
 	import { allNav } from '$lib/nav';
 	import { palette } from '$lib/stores/palette.svelte';
+	import type { IconName } from '$lib/types';
 
 	let { onMenuClick = () => {} }: { onMenuClick?: () => void } = $props();
 
 	const pageTitle = $derived(allNav.find((n) => n.href === page.url.pathname)?.label ?? 'Dashboard');
+
+	const createItems: { label: string; icon: IconName; href: string }[] = [
+		{ label: 'Penagihan penjualan', icon: 'sales', href: '/sales/new' },
+		{ label: 'Faktur pembelian', icon: 'cart', href: '/purchases/new' },
+		{ label: 'Biaya', icon: 'wallet', href: '/expenses/new' },
+		{ label: 'Kontak', icon: 'users', href: '/contacts/new' },
+		{ label: 'Produk', icon: 'box', href: '/products/new' }
+	];
 </script>
 
 <header
@@ -42,12 +52,40 @@
 	</button>
 
 	<div class="flex items-center gap-1.5">
-		<button
-			type="button"
-			class="flex h-9.5 items-center gap-1.75 rounded-[10px] bg-accent px-2.5 text-[13.5px] font-semibold text-white shadow-sm hover:brightness-105 sm:px-3.5"
-		>
-			<Icon name="plus" size={16} /><span class="hidden sm:inline">Buat baru</span>
-		</button>
+		<Popover align="right" panelClass="mt-1">
+			{#snippet trigger({ toggle, open })}
+				<button
+					type="button"
+					onclick={toggle}
+					aria-haspopup="menu"
+					aria-expanded={open}
+					class="flex h-9.5 cursor-pointer items-center gap-1.75 rounded-[10px] bg-accent px-2.5 text-[13.5px] font-semibold text-white shadow-sm transition-[filter,transform] duration-150 hover:brightness-105 active:scale-[0.97] sm:px-3.5"
+				>
+					<Icon name="plus" size={16} /><span class="hidden sm:inline">Buat baru</span><Icon
+						name="chevron"
+						size={14}
+						class="hidden opacity-70 sm:inline"
+					/>
+				</button>
+			{/snippet}
+			{#snippet panel({ close })}
+				<div class="w-56 overflow-hidden rounded-xl border border-neutral-200 bg-white py-1.5 shadow-lg">
+					<div class="px-3.5 pt-1 pb-1.5 text-[11px] font-semibold tracking-wide text-neutral-400 uppercase">Buat baru</div>
+					{#each createItems as item (item.href)}
+						<a
+							href={item.href}
+							onclick={close}
+							class="flex cursor-pointer items-center gap-2.5 px-3.5 py-2 text-[13px] font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50 hover:text-accent"
+						>
+							<span class="flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-[7px] bg-accent/10 text-accent">
+								<Icon name={item.icon} size={14} />
+							</span>
+							{item.label}
+						</a>
+					{/each}
+				</div>
+			{/snippet}
+		</Popover>
 		<button
 			type="button"
 			aria-label="Notifikasi"

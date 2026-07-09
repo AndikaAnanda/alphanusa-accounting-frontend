@@ -9,21 +9,21 @@ export interface NavItem {
 
 export const navMain: NavItem[] = [
 	{ href: '/dashboard', label: 'Dashboard', icon: 'home' },
-	{ href: '/laporan', label: 'Laporan', icon: 'report' }
+	{ href: '/reports', label: 'Laporan', icon: 'report' }
 ];
 
 export const navTx: NavItem[] = [
-	{ href: '/penjualan', label: 'Penjualan', icon: 'sales' },
-	{ href: '/pembelian', label: 'Pembelian', icon: 'cart', badge: '3' },
-	{ href: '/biaya', label: 'Biaya', icon: 'wallet' },
-	{ href: '/kas-bank', label: 'Kas & Bank', icon: 'bank' }
+	{ href: '/sales', label: 'Penjualan', icon: 'sales' },
+	{ href: '/purchases', label: 'Pembelian', icon: 'cart', badge: '3' },
+	{ href: '/expenses', label: 'Biaya', icon: 'wallet' },
+	{ href: '/cash-bank', label: 'Kas & Bank', icon: 'bank' }
 ];
 
 export const navMaster: NavItem[] = [
-	{ href: '/kontak', label: 'Kontak', icon: 'users' },
-	{ href: '/produk', label: 'Produk', icon: 'box' },
-	{ href: '/aset', label: 'Aset', icon: 'building' },
-	{ href: '/akun', label: 'Daftar Akun', icon: 'list' }
+	{ href: '/contacts', label: 'Kontak', icon: 'users' },
+	{ href: '/products', label: 'Produk', icon: 'box' },
+	{ href: '/assets', label: 'Aset', icon: 'building' },
+	{ href: '/accounts', label: 'Daftar Akun', icon: 'list' }
 ];
 
 export const allNav = [...navMain, ...navTx, ...navMaster];
