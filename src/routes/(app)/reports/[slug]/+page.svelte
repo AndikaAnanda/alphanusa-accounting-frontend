@@ -41,7 +41,7 @@
 	<title>{report.title} · Alphanusa Accounting</title>
 </svelte:head>
 
-<div class="mx-auto max-w-[1200px] px-4 pt-5 pb-9 sm:px-6 sm:pt-6 sm:pb-11 lg:px-7">
+<div class="mx-auto max-w-300 px-4 pt-5 pb-9 sm:px-6 sm:pt-6 sm:pb-11 lg:px-7">
 	<a
 		href="/reports"
 		class="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-neutral-500 transition-colors duration-150 hover:text-accent"
@@ -50,7 +50,7 @@
 	</a>
 
 	<div class="mb-5 flex flex-wrap items-start justify-between gap-4">
-		<div class="max-w-[640px]">
+		<div class="max-w-160">
 			<h1 class="mb-1 text-xl font-bold tracking-tight text-neutral-900 sm:text-[23px]">{report.title}</h1>
 			<p class="text-[13px] leading-relaxed text-neutral-500">{report.desc}</p>
 		</div>

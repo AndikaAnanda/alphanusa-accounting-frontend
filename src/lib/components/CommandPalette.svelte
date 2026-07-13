@@ -17,7 +17,7 @@
 		{ label: 'Buat pembelian baru', icon: 'cart', href: '/purchases' },
 		{ label: 'Catat biaya', icon: 'wallet', href: '/expenses' },
 		{ label: 'Transfer kas', icon: 'transfer', href: '/cash-bank' },
-		{ label: 'Buat jurnal umum', icon: 'journal', href: '/accounts' }
+		{ label: 'Buat jurnal umum', icon: 'journal', href: '/journal/new' }
 	];
 
 	function filterCmds(list: Cmd[], q: string) {

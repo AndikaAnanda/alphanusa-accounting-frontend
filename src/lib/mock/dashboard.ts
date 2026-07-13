@@ -218,7 +218,7 @@ export function dashboardMock(): DashboardData {
 			{ label: 'Catat Biaya', icon: 'wallet', href: '/expenses' },
 			{ label: 'Terima Pembayaran', icon: 'receiptIn', href: '/cash-bank' },
 			{ label: 'Transfer Kas', icon: 'transfer', href: '/cash-bank' },
-			{ label: 'Jurnal Umum', icon: 'journal', href: '/accounts' }
+			{ label: 'Jurnal Umum', icon: 'journal', href: '/journal/new' }
 		],
 		aging: [
 			{ label: 'Belum jatuh tempo', value: f(98400000), pct: '67%', color: '#2f6bff' },

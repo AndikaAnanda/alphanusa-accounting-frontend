@@ -15,7 +15,8 @@
 		{ label: 'Faktur pembelian', icon: 'cart', href: '/purchases/new' },
 		{ label: 'Biaya', icon: 'wallet', href: '/expenses/new' },
 		{ label: 'Kontak', icon: 'users', href: '/contacts/new' },
-		{ label: 'Produk', icon: 'box', href: '/products/new' }
+		{ label: 'Produk', icon: 'box', href: '/products/new' },
+		{ label: 'Akun', icon: 'list', href: '/accounts/new' }
 	];
 </script>
 

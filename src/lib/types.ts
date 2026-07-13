@@ -123,7 +123,9 @@ export interface DataPageConfig {
 	title: string;
 	subtitle: string;
 	primaryLabel: string;
+	primaryHref?: string;
 	secondaryLabel?: string;
+	secondaryHref?: string;
 	secondaryIcon?: IconName;
 	hasTabs: boolean;
 	tabs: Tab[];

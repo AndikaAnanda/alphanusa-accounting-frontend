@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { goto } from '$app/navigation';
 	import Icon from './Icon.svelte';
 	import DataTable from './DataTable.svelte';
 	import type { DataPageConfig } from '$lib/types';
@@ -48,14 +49,16 @@
 			{#if config.secondaryLabel}
 				<button
 					type="button"
-					class="flex h-9.5 items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+					onclick={() => config.secondaryHref && goto(config.secondaryHref)}
+					class="flex h-9.5 items-center gap-2 rounded-[10px] cursor-pointer border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
 				>
 					<Icon name={config.secondaryIcon ?? 'download'} size={15} class="text-neutral-400" />{config.secondaryLabel}
 				</button>
 			{/if}
 			<button
 				type="button"
-				class="flex h-9.5 items-center gap-2 rounded-[10px] bg-accent px-4 text-[13.5px] font-semibold text-white shadow-sm hover:brightness-105"
+				onclick={() => config.primaryHref && goto(config.primaryHref)}
+				class="flex h-9.5 items-center gap-2 rounded-[10px] cursor-pointer bg-accent px-4 text-[13.5px] font-semibold text-white shadow-sm hover:brightness-105"
 			>
 				<Icon name="plus" size={16} />{config.primaryLabel}
 			</button>
