@@ -310,37 +310,45 @@ export function asetMock(): DataPageConfig {
 	};
 }
 
+export interface AkunRaw {
+	id: string;
+	kode: string;
+	nama: string;
+	kat: string;
+	tipe: string;
+	saldo: number;
+	neg?: boolean;
+}
+
+// Chart of accounts source list, shared with other pages (e.g. saldo awal).
+export const AKUN_LIST: Array<AkunRaw | { group: string }> = [
+	{ group: 'Aset Lancar' },
+	{ id: 'c1', kode: '1-10001', nama: 'Kas', kat: 'Cash & Bank', tipe: 'Debit', saldo: 58400000 },
+	{ id: 'c2', kode: '1-10002', nama: 'Rekening Bank', kat: 'Cash & Bank', tipe: 'Debit', saldo: 187350000 },
+	{ id: 'c3', kode: '1-10100', nama: 'Piutang Usaha', kat: 'Piutang (A/R)', tipe: 'Debit', saldo: 147200000 },
+	{ id: 'c4', kode: '1-10200', nama: 'Persediaan Barang', kat: 'Persediaan', tipe: 'Debit', saldo: 284500000 },
+	{ id: 'c5', kode: '1-10500', nama: 'PPN Masukan', kat: 'Aset Lancar Lainnya', tipe: 'Debit', saldo: 9800000 },
+	{ group: 'Aset Tetap' },
+	{ id: 'c6', kode: '1-10700', nama: 'Aset Tetap - Tanah', kat: 'Aset Tetap', tipe: 'Debit', saldo: 450000000 },
+	{ id: 'c7', kode: '1-10701', nama: 'Aset Tetap - Bangunan', kat: 'Aset Tetap', tipe: 'Debit', saldo: 280000000 },
+	{ id: 'c8', kode: '1-10751', nama: 'Akumulasi Penyusutan', kat: 'Aset Tetap', tipe: 'Kredit', saldo: 214600000, neg: true },
+	{ group: 'Kewajiban' },
+	{ id: 'c9', kode: '2-20100', nama: 'Hutang Usaha', kat: 'Hutang (A/P)', tipe: 'Kredit', saldo: 88640000 },
+	{ id: 'c10', kode: '2-20400', nama: 'Hutang Pajak', kat: 'Kewajiban Lancar', tipe: 'Kredit', saldo: 23100000 },
+	{ id: 'c11', kode: '2-20500', nama: 'PPN Keluaran', kat: 'Kewajiban Lancar', tipe: 'Kredit', saldo: 18400000 },
+	{ group: 'Ekuitas' },
+	{ id: 'c12', kode: '3-30000', nama: 'Modal Disetor', kat: 'Ekuitas', tipe: 'Kredit', saldo: 750000000 },
+	{ id: 'c13', kode: '3-30100', nama: 'Laba Ditahan', kat: 'Ekuitas', tipe: 'Kredit', saldo: 192400000 },
+	{ group: 'Pendapatan & Beban' },
+	{ id: 'c14', kode: '4-40000', nama: 'Pendapatan Penjualan', kat: 'Pendapatan', tipe: 'Kredit', saldo: 428750000 },
+	{ id: 'c15', kode: '6-60001', nama: 'Beban Gaji & Upah', kat: 'Beban', tipe: 'Debit', saldo: 28400000 },
+	{ id: 'c16', kode: '6-60002', nama: 'Beban Sewa Kantor', kat: 'Beban', tipe: 'Debit', saldo: 12500000 }
+];
+
 export function akunMock(): DataPageConfig {
 	const columns = [col('kode', 'Kode akun'), col('nama', 'Nama akun'), col('kat', 'Kategori'), col('tipe', 'Tipe'), col('saldo', 'Saldo (IDR)', 'right')];
 
-	const raw: Array<
-		| { group: string }
-		| { id: string; kode: string; nama: string; kat: string; tipe: string; saldo: number; neg?: boolean }
-	> = [
-		{ group: 'Aset Lancar' },
-		{ id: 'c1', kode: '1-10001', nama: 'Kas', kat: 'Cash & Bank', tipe: 'Debit', saldo: 58400000 },
-		{ id: 'c2', kode: '1-10002', nama: 'Rekening Bank', kat: 'Cash & Bank', tipe: 'Debit', saldo: 187350000 },
-		{ id: 'c3', kode: '1-10100', nama: 'Piutang Usaha', kat: 'Piutang (A/R)', tipe: 'Debit', saldo: 147200000 },
-		{ id: 'c4', kode: '1-10200', nama: 'Persediaan Barang', kat: 'Persediaan', tipe: 'Debit', saldo: 284500000 },
-		{ id: 'c5', kode: '1-10500', nama: 'PPN Masukan', kat: 'Aset Lancar Lainnya', tipe: 'Debit', saldo: 9800000 },
-		{ group: 'Aset Tetap' },
-		{ id: 'c6', kode: '1-10700', nama: 'Aset Tetap - Tanah', kat: 'Aset Tetap', tipe: 'Debit', saldo: 450000000 },
-		{ id: 'c7', kode: '1-10701', nama: 'Aset Tetap - Bangunan', kat: 'Aset Tetap', tipe: 'Debit', saldo: 280000000 },
-		{ id: 'c8', kode: '1-10751', nama: 'Akumulasi Penyusutan', kat: 'Aset Tetap', tipe: 'Kredit', saldo: 214600000, neg: true },
-		{ group: 'Kewajiban' },
-		{ id: 'c9', kode: '2-20100', nama: 'Hutang Usaha', kat: 'Hutang (A/P)', tipe: 'Kredit', saldo: 88640000 },
-		{ id: 'c10', kode: '2-20400', nama: 'Hutang Pajak', kat: 'Kewajiban Lancar', tipe: 'Kredit', saldo: 23100000 },
-		{ id: 'c11', kode: '2-20500', nama: 'PPN Keluaran', kat: 'Kewajiban Lancar', tipe: 'Kredit', saldo: 18400000 },
-		{ group: 'Ekuitas' },
-		{ id: 'c12', kode: '3-30000', nama: 'Modal Disetor', kat: 'Ekuitas', tipe: 'Kredit', saldo: 750000000 },
-		{ id: 'c13', kode: '3-30100', nama: 'Laba Ditahan', kat: 'Ekuitas', tipe: 'Kredit', saldo: 192400000 },
-		{ group: 'Pendapatan & Beban' },
-		{ id: 'c14', kode: '4-40000', nama: 'Pendapatan Penjualan', kat: 'Pendapatan', tipe: 'Kredit', saldo: 428750000 },
-		{ id: 'c15', kode: '6-60001', nama: 'Beban Gaji & Upah', kat: 'Beban', tipe: 'Debit', saldo: 28400000 },
-		{ id: 'c16', kode: '6-60002', nama: 'Beban Sewa Kantor', kat: 'Beban', tipe: 'Debit', saldo: 12500000 }
-	];
-
-	const rows: DataRow[] = raw.map((r) =>
+	const rows: DataRow[] = AKUN_LIST.map((r) =>
 		'group' in r
 			? { id: 'g-' + r.group, group: r.group, searchable: '', cells: [] }
 			: {
@@ -369,6 +377,10 @@ export function akunMock(): DataPageConfig {
 		secondaryLabel: 'Buat jurnal umum',
 		secondaryHref: '/journal/new',
 		secondaryIcon: 'journal',
+		moreActions: [
+			{ label: 'Atur Saldo Awal', href: '/accounts/opening-balance' },
+			{ label: 'Tutup Buku & Kunci Periode', href: '/accounts' } // placeholder until that page is built
+		],
 		hasTabs: false,
 		tabs: [],
 		summaryGrid: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',

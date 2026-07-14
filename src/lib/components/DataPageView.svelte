@@ -1,5 +1,6 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
+	import ActionMenuButton from './ActionMenuButton.svelte';
 	import Icon from './Icon.svelte';
 	import DataTable from './DataTable.svelte';
 	import type { DataPageConfig } from '$lib/types';
@@ -77,6 +78,12 @@
 					<div class="mt-1 text-xs text-neutral-400">{s.sub}</div>
 				</div>
 			{/each}
+		</div>
+	{/if}
+
+	{#if config.moreActions?.length}
+		<div class="mb-3 flex justify-end">
+			<ActionMenuButton label="Lainnya" items={config.moreActions} />
 		</div>
 	{/if}
 

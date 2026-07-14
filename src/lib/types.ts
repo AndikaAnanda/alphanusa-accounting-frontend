@@ -127,6 +127,7 @@ export interface DataPageConfig {
 	secondaryLabel?: string;
 	secondaryHref?: string;
 	secondaryIcon?: IconName;
+	moreActions?: { label: string; href: string }[];
 	hasTabs: boolean;
 	tabs: Tab[];
 	summaryGrid: string;
