@@ -5,6 +5,7 @@
 	import DataTable from './DataTable.svelte';
 	import DataFilterModal from './DataFilterModal.svelte';
 	import ListToolbar from './ListToolbar.svelte';
+	import Popover from './Popover.svelte';
 	import Skeleton from './Skeleton.svelte';
 	import type { DataPageConfig, DataRow } from '$lib/types';
 
@@ -72,13 +73,49 @@
 					<Icon name={config.secondaryIcon ?? 'download'} size={15} class="text-neutral-400" />{config.secondaryLabel}
 				</button>
 			{/if}
-			<button
-				type="button"
-				onclick={() => config.primaryHref && goto(config.primaryHref)}
-				class="flex h-9.5 items-center gap-2 rounded-ctl cursor-pointer bg-accent px-4 text-[13.5px] font-semibold text-white shadow-sm hover:brightness-105"
-			>
-				<Icon name="plus" size={16} />{config.primaryLabel}
-			</button>
+			{#if config.primaryMenu?.length}
+				<Popover align="right" panelClass="mt-1">
+					{#snippet trigger({ toggle, open })}
+						<button
+							type="button"
+							onclick={toggle}
+							aria-haspopup="menu"
+							aria-expanded={open}
+							class="flex h-9.5 cursor-pointer items-center gap-1.75 rounded-ctl bg-accent px-4 text-[13.5px] font-semibold text-white shadow-sm transition-[filter,transform] duration-150 hover:brightness-105 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-1 focus-visible:outline-none active:scale-[0.97]"
+						>
+							<Icon name="plus" size={16} />{config.primaryLabel}<Icon
+								name="chevron"
+								size={14}
+								class="opacity-70 transition-transform duration-150 {open ? 'rotate-180' : ''}"
+							/>
+						</button>
+					{/snippet}
+					{#snippet panel({ close })}
+						<div class="w-56 overflow-hidden">
+							{#each config.primaryMenu ?? [] as item (item.href)}
+								<a
+									href={item.href}
+									onclick={close}
+									class="flex cursor-pointer items-center gap-2.5 px-3.5 py-2 text-sm font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50 hover:text-accent"
+								>
+									<span class="flex h-6.5 w-6.5 shrink-0 items-center justify-center rounded-[7px] bg-accent/10 text-accent">
+										<Icon name={item.icon ?? 'plus'} size={14} />
+									</span>
+									{item.label}
+								</a>
+							{/each}
+						</div>
+					{/snippet}
+				</Popover>
+			{:else}
+				<button
+					type="button"
+					onclick={() => config.primaryHref && goto(config.primaryHref)}
+					class="flex h-9.5 items-center gap-2 rounded-ctl cursor-pointer bg-accent px-4 text-[13.5px] font-semibold text-white shadow-sm hover:brightness-105"
+				>
+					<Icon name="plus" size={16} />{config.primaryLabel}
+				</button>
+			{/if}
 		</div>
 	</div>
 

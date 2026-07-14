@@ -137,6 +137,7 @@ export interface DataPageConfig {
 	subtitle: string;
 	primaryLabel: string;
 	primaryHref?: string;
+	primaryMenu?: { label: string; href: string; icon?: IconName }[];
 	secondaryLabel?: string;
 	secondaryHref?: string;
 	secondaryIcon?: IconName;

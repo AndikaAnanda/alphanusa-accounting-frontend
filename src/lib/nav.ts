@@ -26,7 +26,10 @@ export const navTx: NavItem[] = [
 		icon: 'bank',
 		children: [
 			{ href: '/cash-bank/reconciliation', label: 'Aturan Rekonsiliasi' },
-			{ href: '/cash-bank/reconciliation/new', label: 'Aturan Rekonsiliasi Baru' }
+			{ href: '/cash-bank/reconciliation/new', label: 'Aturan Rekonsiliasi Baru' },
+			{ href: '/cash-bank/transfer', label: 'Transfer Uang' },
+			{ href: '/cash-bank/receive', label: 'Terima Uang' },
+			{ href: '/cash-bank/send', label: 'Kirim Uang' }
 		]
 	},
 	{

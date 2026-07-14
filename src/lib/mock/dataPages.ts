@@ -110,6 +110,12 @@ export function kasbankMock(): DataPageConfig {
 		title: 'Kas & Bank',
 		subtitle: 'Saldo, transfer, dan rekonsiliasi kas & bank',
 		primaryLabel: 'Buat transaksi',
+		primaryMenu: [
+			{ label: 'Transfer uang', icon: 'transfer', href: '/cash-bank/transfer' },
+			{ label: 'Terima uang', icon: 'receiptIn', href: '/cash-bank/receive' },
+			{ label: 'Kirim uang', icon: 'receiptOut', href: '/cash-bank/send' },
+			{ label: 'Buat akun baru', icon: 'list', href: '/accounts/new' }
+		],
 		secondaryLabel: 'Rekonsiliasi',
 		secondaryHref: '/cash-bank/reconciliation',
 		secondaryIcon: 'status',
