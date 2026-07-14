@@ -3,17 +3,33 @@
 	import ActionMenuButton from './ActionMenuButton.svelte';
 	import Icon from './Icon.svelte';
 	import DataTable from './DataTable.svelte';
-	import type { DataPageConfig } from '$lib/types';
+	import DataFilterModal from './DataFilterModal.svelte';
+	import ListToolbar from './ListToolbar.svelte';
+	import Skeleton from './Skeleton.svelte';
+	import type { DataPageConfig, DataRow } from '$lib/types';
 
-	let { config }: { config: DataPageConfig } = $props();
+	// `loading` renders skeleton rows instead of the table — mock data resolves
+	// instantly today, but the pattern is ready for a real backend.
+	let { config, loading = false }: { config: DataPageConfig; loading?: boolean } = $props();
 
 	let query = $state('');
 	let activeTab = $state(0);
 	let selected = $state<Record<string, boolean>>({});
+	let filterOpen = $state(false);
+	let activeFilters = $state<Record<string, string[]>>({});
+
+	const activeFilterCount = $derived(Object.values(activeFilters).reduce((s, v) => s + v.length, 0));
 
 	const filteredRows = $derived.by(() => {
 		const q = query.toLowerCase().trim();
-		if (!q) return config.rows;
+		if (!q && !activeFilterCount) return config.rows;
+		const matches = (r: DataRow) => {
+			if (q && !r.searchable.includes(q)) return false;
+			for (const [key, vals] of Object.entries(activeFilters)) {
+				if (vals.length && !vals.includes(r.meta?.[key] ?? '')) return false;
+			}
+			return true;
+		};
 		const out: typeof config.rows = [];
 		let pendingGroup: (typeof config.rows)[number] | null = null;
 		for (const r of config.rows) {
@@ -21,7 +37,7 @@
 				pendingGroup = r;
 				continue;
 			}
-			if (r.searchable.includes(q)) {
+			if (matches(r)) {
 				if (pendingGroup) {
 					out.push(pendingGroup);
 					pendingGroup = null;
@@ -51,7 +67,7 @@
 				<button
 					type="button"
 					onclick={() => config.secondaryHref && goto(config.secondaryHref)}
-					class="flex h-9.5 items-center gap-2 rounded-[10px] cursor-pointer border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+					class="flex h-9.5 items-center gap-2 rounded-ctl cursor-pointer border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-700 hover:bg-neutral-50"
 				>
 					<Icon name={config.secondaryIcon ?? 'download'} size={15} class="text-neutral-400" />{config.secondaryLabel}
 				</button>
@@ -59,7 +75,7 @@
 			<button
 				type="button"
 				onclick={() => config.primaryHref && goto(config.primaryHref)}
-				class="flex h-9.5 items-center gap-2 rounded-[10px] cursor-pointer bg-accent px-4 text-[13.5px] font-semibold text-white shadow-sm hover:brightness-105"
+				class="flex h-9.5 items-center gap-2 rounded-ctl cursor-pointer bg-accent px-4 text-[13.5px] font-semibold text-white shadow-sm hover:brightness-105"
 			>
 				<Icon name="plus" size={16} />{config.primaryLabel}
 			</button>
@@ -72,7 +88,7 @@
 				<div class="rounded-xl border border-neutral-200 bg-white p-4 shadow-sm" style="border-left:3px solid {s.bar}">
 					<div class="mb-2.5 flex items-center gap-2">
 						<span class="h-2 w-2 rounded-full" style="background:{s.bar}"></span>
-						<span class="text-[12.5px] font-medium text-neutral-500">{s.label}</span>
+						<span class="text-xs font-medium text-neutral-500">{s.label}</span>
 					</div>
 					<div class="text-[21px] font-bold tracking-tight text-neutral-900 tabular-nums">{s.value}</div>
 					<div class="mt-1 text-xs text-neutral-400">{s.sub}</div>
@@ -108,62 +124,57 @@
 			</div>
 		{/if}
 
-		<div class="flex flex-wrap items-center gap-2.5 border-b border-neutral-100 px-3 py-3 sm:px-4">
-			<div class="relative flex w-full items-center sm:w-auto">
-				<span class="pointer-events-none absolute left-2.5 text-neutral-400"><Icon name="search" size={16} /></span>
-				<input
-					bind:value={query}
-					placeholder={config.search}
-					class="h-9 w-full rounded-[9px] border border-neutral-200 bg-neutral-50/60 pr-3 pl-8.5 text-[13px] text-neutral-800 outline-none focus:border-accent focus:bg-white focus:ring-2 focus:ring-accent/15 sm:w-64"
-				/>
-			</div>
-			<button
-				type="button"
-				class="flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
-			>
-				<Icon name="filter" size={15} class="text-neutral-400" />Filter
-			</button>
-			<div class="flex w-full items-center gap-2 sm:ml-auto sm:w-auto">
-				<span class="text-[12.5px] whitespace-nowrap text-neutral-400">{rowCount} {config.unit}</span>
-				<button
-					type="button"
-					class="ml-auto flex h-9 items-center gap-1.5 rounded-[9px] border border-neutral-200 bg-white px-3 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50 sm:ml-0"
-				>
-					<Icon name="columns" size={15} class="text-neutral-400" />Kolom
-				</button>
-				<button
-					type="button"
-					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[9px] border border-neutral-200 bg-white text-neutral-600 hover:bg-neutral-50"
-					aria-label="Ekspor"
-				>
-					<Icon name="download" size={16} />
-				</button>
-			</div>
-		</div>
+		<ListToolbar
+			bind:query
+			searchPlaceholder={config.search}
+			countLabel="{rowCount} {config.unit}"
+			filterCount={activeFilterCount}
+			onFilter={() => config.filterGroups?.length && (filterOpen = true)}
+			downloadActions={config.downloadActions}
+		/>
 
 		{#if config.selectable && selectedCount > 0}
 			<div class="flex flex-wrap items-center gap-3 border-b border-accent/25 bg-accent/10 px-3.5 py-2.5 sm:gap-3.5 sm:px-4.5">
-				<span class="text-[13px] font-semibold text-accent">{selectedCount} dipilih</span>
+				<span class="text-sm font-semibold text-accent">{selectedCount} dipilih</span>
 				<div class="flex flex-wrap gap-2 sm:ml-auto">
-					<button type="button" class="h-8 rounded-lg border border-accent/25 bg-white px-3 text-xs font-medium text-neutral-700">Tambah tag</button>
-					<button type="button" class="h-8 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-700">Ekspor</button>
-					<button type="button" class="h-8 rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-red-600">Hapus</button>
-					<button type="button" onclick={clearSelection} class="h-8 rounded-lg px-2.5 text-xs font-medium text-neutral-500">Batal</button>
+					<!-- Bulk actions pending implementation — disabled so they don't read as functional. -->
+					<button type="button" disabled class="h-8 cursor-not-allowed rounded-lg border border-accent/25 bg-white px-3 text-xs font-medium text-neutral-700 opacity-50">Tambah tag</button>
+					<button type="button" disabled class="h-8 cursor-not-allowed rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-700 opacity-50">Ekspor</button>
+					<button type="button" disabled class="h-8 cursor-not-allowed rounded-lg border border-red-200 bg-white px-3 text-xs font-medium text-red-600 opacity-50">Hapus</button>
+					<button type="button" onclick={clearSelection} class="h-8 cursor-pointer rounded-lg px-2.5 text-xs font-medium text-neutral-500">Batal</button>
 				</div>
 			</div>
 		{/if}
 
-		<DataTable columns={config.columns} rows={filteredRows} selectable={config.selectable} bind:selected />
+		{#if loading}
+			<div class="flex flex-col gap-2.5 p-4">
+				{#each Array(6) as _, i (i)}
+					<Skeleton class="h-9 w-full" />
+				{/each}
+			</div>
+		{:else}
+			<DataTable columns={config.columns} rows={filteredRows} selectable={config.selectable} bind:selected />
+		{/if}
 
 		<div class="flex flex-col items-start gap-2.5 border-t border-neutral-100 px-3.5 py-3 sm:flex-row sm:items-center sm:justify-between sm:px-4.5">
-			<span class="text-[12.5px] text-neutral-400"
+			<span class="text-xs text-neutral-400"
 				>Menampilkan <b class="text-neutral-600">1–{rowCount}</b> dari <b class="text-neutral-600">{rowCount}</b> {config.unit}</span
 			>
 			<div class="flex items-center gap-1.5">
-				<button type="button" class="h-8 cursor-not-allowed rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] text-neutral-300">Sebelumnya</button>
-				<button type="button" class="h-8 w-8 rounded-lg border border-accent bg-accent text-[12.5px] font-semibold text-white">1</button>
-				<button type="button" class="h-8 rounded-lg border border-neutral-200 bg-white px-2.5 text-[12.5px] text-neutral-600 hover:bg-neutral-50">Berikutnya</button>
+				<button type="button" class="h-8 cursor-not-allowed rounded-lg border border-neutral-200 bg-white px-2.5 text-xs text-neutral-300">Sebelumnya</button>
+				<button type="button" class="h-8 w-8 rounded-lg border border-accent bg-accent text-xs font-semibold text-white">1</button>
+				<button type="button" class="h-8 rounded-lg border border-neutral-200 bg-white px-2.5 text-xs text-neutral-600 hover:bg-neutral-50">Berikutnya</button>
 			</div>
 		</div>
 	</div>
 </div>
+
+{#if config.filterGroups?.length}
+	<DataFilterModal
+		bind:open={filterOpen}
+		groups={config.filterGroups}
+		values={activeFilters}
+		onApply={(values) => (activeFilters = values)}
+		onReset={() => (activeFilters = {})}
+	/>
+{/if}

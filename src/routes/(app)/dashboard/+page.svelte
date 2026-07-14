@@ -31,15 +31,18 @@
 			<p class="text-[13.5px] text-neutral-500">Periode Juli 2026 · diperbarui hari ini, 09:24 WIB</p>
 		</div>
 		<div class="flex flex-wrap gap-2">
+			<!-- Global period & export pending implementation — disabled so they don't read as functional. -->
 			<button
 				type="button"
-				class="flex h-9.5 cursor-pointer items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
+				disabled
+				class="flex h-9.5 cursor-not-allowed items-center gap-2 rounded-ctl border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-700 opacity-50"
 			>
 				<Icon name="calendar" size={15} class="text-neutral-400" />Bulan ini<Icon name="chevron" size={15} class="text-neutral-400" />
 			</button>
 			<button
 				type="button"
-				class="flex h-9.5 cursor-pointer items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
+				disabled
+				class="flex h-9.5 cursor-not-allowed items-center gap-2 rounded-ctl border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-700 opacity-50"
 			>
 				<Icon name="download" size={15} class="text-neutral-400" />Ekspor
 			</button>
@@ -98,10 +101,10 @@
 							href={q.href}
 							class="flex cursor-pointer items-center gap-2.5 rounded-[11px] border border-neutral-200 px-3 py-2.75 transition-colors duration-150 hover:border-accent/25 hover:bg-accent/10"
 						>
-							<span class="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-[9px] bg-accent/10 text-accent">
+							<span class="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-ctl bg-accent/10 text-accent">
 								<Icon name={q.icon} size={16} />
 							</span>
-							<span class="text-[12.5px] leading-tight font-medium text-neutral-700">{q.label}</span>
+							<span class="text-xs leading-tight font-medium text-neutral-700">{q.label}</span>
 						</a>
 					{/each}
 				</div>
@@ -115,8 +118,8 @@
 				{#each d.aging as a (a.label)}
 					<div class="mb-3.25">
 						<div class="mb-1.5 flex items-baseline justify-between">
-							<span class="text-[12.5px] text-neutral-600">{a.label}</span>
-							<span class="text-[12.5px] font-semibold text-neutral-800 tabular-nums">{a.value}</span>
+							<span class="text-xs text-neutral-600">{a.label}</span>
+							<span class="text-xs font-semibold text-neutral-800 tabular-nums">{a.value}</span>
 						</div>
 						<div class="h-1.75 overflow-hidden rounded-md bg-neutral-100">
 							<div class="h-full rounded-md" style="width:{a.pct};background:{a.color}"></div>
@@ -130,8 +133,8 @@
 				{#each d.topExpense as e (e.label)}
 					<div class="flex items-center gap-3 py-1.75">
 						<span class="h-2 w-2 shrink-0 rounded-[3px]" style="background:{e.color}"></span>
-						<span class="flex-1 text-[13px] text-neutral-700">{e.label}</span>
-						<span class="text-[13px] font-semibold text-neutral-800 tabular-nums">{e.value}</span>
+						<span class="flex-1 text-sm text-neutral-700">{e.label}</span>
+						<span class="text-sm font-semibold text-neutral-800 tabular-nums">{e.value}</span>
 					</div>
 				{/each}
 			</div>
@@ -145,14 +148,14 @@
 	<div class="mt-4 overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
 		<div class="flex items-center justify-between border-b border-neutral-100 px-3.5 py-3.5 sm:px-5 sm:py-4.25">
 			<h3 class="text-[15px] font-semibold text-neutral-900">Transaksi Terbaru</h3>
-			<a href="/purchases" class="cursor-pointer text-[12.5px] font-semibold text-accent transition-colors duration-150 hover:text-accent/80">Lihat semua</a>
+			<a href="/purchases" class="cursor-pointer text-xs font-semibold text-accent transition-colors duration-150 hover:text-accent/80">Lihat semua</a>
 		</div>
 		{#each d.recentTx as t (t.title)}
 			<div
 				class="flex flex-wrap items-center gap-3 border-b border-neutral-50 px-3.5 py-3 last:border-b-0 hover:bg-neutral-50/60 sm:flex-nowrap sm:gap-3.5 sm:px-5 sm:py-3.25"
 			>
 				<span
-					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-[10px] {t.tone === 'accent'
+					class="flex h-9 w-9 shrink-0 items-center justify-center rounded-ctl {t.tone === 'accent'
 						? 'bg-accent/10 text-accent'
 						: t.tone === 'blue'
 							? 'bg-blue-50 text-blue-700'
@@ -170,7 +173,7 @@
 						<div class="text-[13.5px] font-bold tabular-nums {t.amtPositive ? 'text-emerald-700' : 'text-red-600'}">
 							{t.amount}
 						</div>
-						<div class="text-[11.5px] text-neutral-400">{t.date}</div>
+						<div class="text-2xs text-neutral-400">{t.date}</div>
 					</div>
 				</div>
 			</div>

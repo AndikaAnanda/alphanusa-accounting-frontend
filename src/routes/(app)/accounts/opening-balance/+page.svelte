@@ -20,7 +20,7 @@
 <div class="mx-auto max-w-[960px] px-4 pt-5 pb-8 sm:px-6 sm:pt-6 lg:px-7">
 	<a
 		href="/accounts"
-		class="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-neutral-500 transition-colors duration-150 hover:text-accent"
+		class="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-neutral-500 transition-colors duration-150 hover:text-accent"
 	>
 		<Icon name="arrow" size={13} class="rotate-180" />Kembali ke Daftar Akun
 	</a>
@@ -35,9 +35,9 @@
 
 	<div class="overflow-hidden rounded-2xl border border-neutral-200 bg-white shadow-sm">
 		<div class="overflow-x-auto">
-			<table class="w-full min-w-[600px] border-collapse text-[13px]">
+			<table class="w-full min-w-[600px] border-collapse text-sm">
 				<thead>
-					<tr class="bg-neutral-50 text-[11.5px] font-semibold tracking-wide text-neutral-500 uppercase">
+					<tr class="bg-neutral-50 text-2xs font-semibold tracking-wide text-neutral-500 uppercase">
 						<th class="px-4 py-2.5 text-left sm:px-5">Akun</th>
 						<th class="px-4 py-2.5 text-right sm:px-5">Debit</th>
 						<th class="px-4 py-2.5 text-right sm:px-5">Kredit</th>
@@ -48,7 +48,7 @@
 						<tr class="border-b border-neutral-100">
 							<td class="px-4 py-2.5 sm:px-5">
 								<span class="block font-medium text-neutral-800">{row.nama}</span>
-								<span class="block font-mono text-[11.5px] text-neutral-400">{row.kode}</span>
+								<span class="block font-mono text-2xs text-neutral-400">{row.kode}</span>
 							</td>
 							<td class="px-4 py-2.5 text-right font-mono text-neutral-800 tabular-nums sm:px-5">
 								{row.debit ? formatCurrency(row.debit) : '—'}
@@ -65,7 +65,7 @@
 
 	<!-- Fixed totals bar -->
 	<div class="sticky bottom-0 z-10 mt-4 rounded-t-xl border-t border-neutral-200 bg-white/95 py-3 backdrop-blur-sm">
-		<div class="flex items-center justify-end gap-6 px-4 text-[13px] sm:px-5">
+		<div class="flex items-center justify-end gap-6 px-4 text-sm sm:px-5">
 			<span class="text-neutral-500"
 				>Total Debit <b class="font-mono text-neutral-800 tabular-nums">{formatCurrency(totalDebit)}</b></span
 			>

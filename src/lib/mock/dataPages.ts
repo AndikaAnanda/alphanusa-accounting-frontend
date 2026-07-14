@@ -1,5 +1,9 @@
 import { formatCurrency } from '$lib/utils';
-import type { BadgeTone, Cell, DataPageConfig, DataRow, TableColumn } from '$lib/types';
+import type { BadgeTone, Cell, DataPageConfig, DataRow, FilterOption, TableColumn } from '$lib/types';
+
+function uniqueOptions(values: string[]): FilterOption[] {
+	return [...new Set(values)].map((v) => ({ value: v, label: v }));
+}
 
 function txt(text: string, opts: Partial<Omit<Cell & { kind: 'text' }, 'kind' | 'text'>> = {}): Cell {
 	return { kind: 'text', text, ...opts };
@@ -88,6 +92,7 @@ export function kasbankMock(): DataPageConfig {
 			: {
 					id: r.id,
 					searchable: (r.kode + ' ' + r.nama).toLowerCase(),
+					meta: { tipe: r.tipe, rekonsiliasi: r.rekText },
 					cells: [
 						txt(r.kode, { mono: true, weight: 600, color: 'accent' }),
 						txt(r.nama),
@@ -98,6 +103,8 @@ export function kasbankMock(): DataPageConfig {
 					]
 				}
 	);
+
+	const akunRaw = raw.filter((r): r is Exclude<(typeof raw)[number], { group: string }> => !('group' in r));
 
 	return {
 		title: 'Kas & Bank',
@@ -118,6 +125,10 @@ export function kasbankMock(): DataPageConfig {
 		selectable: false,
 		search: 'Cari akun kas & bank…',
 		unit: 'akun',
+		filterGroups: [
+			{ key: 'tipe', label: 'Tipe akun', options: uniqueOptions(akunRaw.map((r) => r.tipe)) },
+			{ key: 'rekonsiliasi', label: 'Status rekonsiliasi', options: uniqueOptions(akunRaw.map((r) => r.rekText)) }
+		],
 		rows
 	};
 }
@@ -147,6 +158,7 @@ export function kontakMock(): DataPageConfig {
 	const rows: DataRow[] = data.map((d) => ({
 		id: d[0],
 		searchable: (d[1] + ' ' + d[2] + ' ' + d[6]).toLowerCase(),
+		meta: { tipe: d[3], kota: d[6] },
 		cells: [
 			txt(d[1], { weight: 600, sub: d[2] }),
 			badge(d[3], d[4]),
@@ -175,6 +187,10 @@ export function kontakMock(): DataPageConfig {
 		selectable: true,
 		search: 'Cari nama, email, atau telepon…',
 		unit: 'kontak',
+		filterGroups: [
+			{ key: 'tipe', label: 'Tipe kontak', options: uniqueOptions(data.map((d) => d[3])) },
+			{ key: 'kota', label: 'Kota', options: uniqueOptions(data.map((d) => d[6])) }
+		],
 		rows
 	};
 }
@@ -218,6 +234,7 @@ export function produkMock(): DataPageConfig {
 		return {
 			id: d[0],
 			searchable: (d[1] + ' ' + d[2]).toLowerCase(),
+			meta: { kategori: d[3], gudang: d[4] },
 			cells: [
 				txt(d[1], { mono: true, weight: 600, color: 'accent' }),
 				txt(d[2], { weight: 600, sub: d[3] }),
@@ -248,6 +265,10 @@ export function produkMock(): DataPageConfig {
 		selectable: true,
 		search: 'Cari SKU atau nama produk…',
 		unit: 'produk',
+		filterGroups: [
+			{ key: 'kategori', label: 'Kategori', options: uniqueOptions(data.map((d) => d[3])) },
+			{ key: 'gudang', label: 'Gudang', options: uniqueOptions(data.map((d) => d[4]).filter((g) => g !== '–')) }
+		],
 		rows
 	};
 }
@@ -277,6 +298,7 @@ export function asetMock(): DataPageConfig {
 	const rows: DataRow[] = data.map((d) => ({
 		id: d[0],
 		searchable: (d[1] + ' ' + d[2]).toLowerCase(),
+		meta: { status: d[8] },
 		cells: [
 			txt(d[1], { mono: true, weight: 600, color: 'accent' }),
 			txt(d[2], { weight: 600, sub: d[3] }),
@@ -306,6 +328,7 @@ export function asetMock(): DataPageConfig {
 		selectable: false,
 		search: 'Cari nomor atau nama aset…',
 		unit: 'aset',
+		filterGroups: [{ key: 'status', label: 'Status aset', options: uniqueOptions(data.map((d) => d[8])) }],
 		rows
 	};
 }
@@ -354,6 +377,7 @@ export function akunMock(): DataPageConfig {
 			: {
 					id: r.id,
 					searchable: (r.kode + ' ' + r.nama).toLowerCase(),
+					meta: { kategori: r.kat, tipe: r.tipe },
 					cells: [
 						txt(r.kode, { mono: true, weight: 600, color: 'accent' }),
 						txt(r.nama),
@@ -381,6 +405,24 @@ export function akunMock(): DataPageConfig {
 			{ label: 'Atur Saldo Awal', href: '/accounts/opening-balance' },
 			{ label: 'Tutup Buku & Kunci Periode', href: '/accounts' } // placeholder until that page is built
 		],
+		filterGroups: [
+			{
+				key: 'kategori',
+				label: 'Kategori akun',
+				options: [...new Set(AKUN_LIST.filter((r): r is AkunRaw => !('group' in r)).map((r) => r.kat))].map(
+					(k) => ({ value: k, label: k })
+				)
+			},
+			{
+				key: 'tipe',
+				label: 'Tipe akun',
+				options: [
+					{ value: 'Debit', label: 'Debit' },
+					{ value: 'Kredit', label: 'Kredit' }
+				]
+			}
+		],
+		downloadActions: [{ label: 'Impor jurnal umum' }, { label: 'Ekspor akun' }],
 		hasTabs: false,
 		tabs: [],
 		summaryGrid: 'grid-cols-1 sm:grid-cols-2 xl:grid-cols-4',

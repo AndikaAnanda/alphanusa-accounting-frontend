@@ -44,7 +44,7 @@
 		></div>
 
 		<div class="relative flex items-center gap-2.75">
-			<span class="flex h-9 w-9 items-center justify-center rounded-[10px] bg-accent shadow-[0_4px_18px_rgba(47,107,255,.55)]">
+			<span class="flex h-9 w-9 items-center justify-center rounded-ctl bg-accent shadow-[0_4px_18px_rgba(47,107,255,.55)]">
 				<span class="h-3.5 w-3.5 rounded-sm bg-white" style="transform:rotate(45deg)"></span>
 			</span>
 			<span class="text-[17px] font-bold tracking-tight text-white">Alphanusa Accounting</span>
@@ -52,7 +52,7 @@
 
 		<div class="relative mt-10 max-w-115">
 			<span
-				class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11.5px] font-medium text-emerald-50/80 backdrop-blur-sm"
+				class="mb-4 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-2xs font-medium text-emerald-50/80 backdrop-blur-sm"
 			>
 				<span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>Otomatis · real-time
 			</span>
@@ -69,7 +69,7 @@
 			<HeroDemo />
 		</div>
 
-		<div class="relative text-[11.5px] text-emerald-50/45">
+		<div class="relative text-2xs text-emerald-50/45">
 			PT Alphanusa Jejaring Inti · Hanya untuk penggunaan internal
 		</div>
 	</div>
@@ -91,7 +91,7 @@
 					enterApp();
 				}}
 			>
-				<label for="email" class="mb-1.75 block text-[12.5px] font-semibold text-neutral-600">Email kerja</label>
+				<label for="email" class="mb-1.75 block text-xs font-semibold text-neutral-600">Email kerja</label>
 				<div class="relative mb-4 flex items-center">
 					<span class="pointer-events-none absolute left-3.25 text-neutral-400"><Icon name="mail" size={16} /></span>
 					<input
@@ -102,7 +102,7 @@
 					/>
 				</div>
 
-				<label for="password" class="mb-1.75 block text-[12.5px] font-semibold text-neutral-600">Kata sandi</label>
+				<label for="password" class="mb-1.75 block text-xs font-semibold text-neutral-600">Kata sandi</label>
 				<div class="relative mb-4 flex items-center">
 					<span class="pointer-events-none absolute left-3.25 text-neutral-400"><Icon name="lock" size={16} /></span>
 					<input
@@ -122,11 +122,11 @@
 				</div>
 
 				<div class="mb-6 flex items-center justify-between">
-					<label class="flex cursor-pointer items-center gap-2 text-[12.5px] text-neutral-600">
+					<label class="flex cursor-pointer items-center gap-2 text-xs text-neutral-600">
 						<input type="checkbox" checked class="h-4 w-4 rounded accent-accent" />
 						Ingat saya
 					</label>
-					<span class="cursor-pointer text-[12.5px] font-semibold text-accent">Lupa sandi?</span>
+					<span class="cursor-pointer text-xs font-semibold text-accent">Lupa sandi?</span>
 				</div>
 
 				<button
@@ -146,7 +146,7 @@
 
 			<div class="my-5 flex items-center gap-3">
 				<span class="h-px flex-1 bg-neutral-100"></span>
-				<span class="text-[11.5px] text-neutral-400">atau</span>
+				<span class="text-2xs text-neutral-400">atau</span>
 				<span class="h-px flex-1 bg-neutral-100"></span>
 			</div>
 			<button
@@ -157,7 +157,7 @@
 				Masuk dengan SSO perusahaan
 			</button>
 
-			<p class="mt-6 text-center text-[11.5px] leading-relaxed text-neutral-400">
+			<p class="mt-6 text-center text-2xs leading-relaxed text-neutral-400">
 				Dengan masuk, Anda menyetujui kebijakan penggunaan internal PT Alphanusa Jejaring Inti.
 			</p>
 		</div>

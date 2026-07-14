@@ -1,6 +1,9 @@
 <script lang="ts">
 	import { fade, fly } from 'svelte/transition';
 	import Icon from '../Icon.svelte';
+	import Button from '../ui/Button.svelte';
+	import RadioGroup from '../ui/RadioGroup.svelte';
+	import { trapFocus } from '$lib/actions/trapFocus';
 	import type { AccountDepthOption, CompareBasis, CompareBasisOption } from '$lib/types';
 
 	let {
@@ -22,6 +25,11 @@
 	} = $props();
 
 	const defaultDepth = depthOptions[depthOptions.length - 1]?.value ?? 3;
+
+	const compareOptions = $derived<{ value: CompareBasis | null; label: string }[]>([
+		{ value: null, label: 'Tidak dibandingkan' },
+		...compareBasisOptions
+	]);
 
 	let draftCompare = $state<CompareBasis | null>(compareBasis);
 	let draftDepth = $state<number>(depth);
@@ -47,6 +55,8 @@
 	}
 </script>
 
+<svelte:window onkeydown={(e) => open && e.key === 'Escape' && close()} />
+
 {#if open}
 	<div class="fixed inset-0 z-50 flex justify-end" role="presentation">
 		<button
@@ -58,14 +68,18 @@
 		></button>
 		<div
 			transition:fly={{ x: 360, duration: 220, opacity: 1 }}
+			use:trapFocus
+			role="dialog"
+			aria-modal="true"
+			aria-labelledby="report-filter-modal-title"
 			class="relative flex h-full w-[340px] max-w-[88vw] flex-col border-l border-neutral-200 bg-white shadow-2xl"
 		>
 			<div class="flex items-center justify-between border-b border-neutral-100 px-5 py-4">
-				<h3 class="text-[15px] font-semibold text-neutral-900">Filter lainnya</h3>
+				<h3 id="report-filter-modal-title" class="text-[15px] font-semibold text-neutral-900">Filter lainnya</h3>
 				<button
 					type="button"
 					onclick={close}
-					class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-neutral-400 transition-colors duration-150 hover:bg-neutral-100 hover:text-neutral-600"
+					class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-ctl text-neutral-400 transition-colors duration-150 hover:bg-neutral-100 hover:text-neutral-600"
 					aria-label="Tutup"
 				>
 					<Icon name="close" size={16} />
@@ -74,90 +88,19 @@
 
 			<div class="flex-1 overflow-y-auto px-5 py-4">
 				<div class="mb-6">
-					<div class="mb-2.5 text-[12.5px] font-semibold text-neutral-700">Bandingkan periode</div>
-					<div class="flex flex-col gap-1.5">
-						<button
-							type="button"
-							onclick={() => (draftCompare = null)}
-							class="flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-[13px] font-medium transition-colors duration-150 {draftCompare ===
-							null
-								? 'border-accent bg-accent/10 text-accent'
-								: 'border-neutral-200 text-neutral-600 hover:bg-neutral-50'}"
-						>
-							<span
-								class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border {draftCompare === null
-									? 'border-accent'
-									: 'border-neutral-300'}"
-							>
-								{#if draftCompare === null}<span class="h-2 w-2 rounded-full bg-accent"></span>{/if}
-							</span>
-							Tidak dibandingkan
-						</button>
-						{#each compareBasisOptions as opt (opt.value)}
-							<button
-								type="button"
-								onclick={() => (draftCompare = opt.value)}
-								class="flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-[13px] font-medium transition-colors duration-150 {draftCompare ===
-								opt.value
-									? 'border-accent bg-accent/10 text-accent'
-									: 'border-neutral-200 text-neutral-600 hover:bg-neutral-50'}"
-							>
-								<span
-									class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border {draftCompare ===
-									opt.value
-										? 'border-accent'
-										: 'border-neutral-300'}"
-								>
-									{#if draftCompare === opt.value}<span class="h-2 w-2 rounded-full bg-accent"></span>{/if}
-								</span>
-								{opt.label}
-							</button>
-						{/each}
-					</div>
+					<div class="mb-2.5 text-xs font-semibold text-neutral-700">Bandingkan periode</div>
+					<RadioGroup bind:value={draftCompare} options={compareOptions} label="Bandingkan periode" />
 				</div>
 
 				<div>
-					<div class="mb-2.5 text-[12.5px] font-semibold text-neutral-700">Filter kedalaman akun</div>
-					<div class="flex flex-col gap-1.5">
-						{#each depthOptions as opt (opt.value)}
-							<button
-								type="button"
-								onclick={() => (draftDepth = opt.value)}
-								class="flex cursor-pointer items-center gap-2.5 rounded-lg border px-3 py-2.5 text-left text-[13px] font-medium transition-colors duration-150 {draftDepth ===
-								opt.value
-									? 'border-accent bg-accent/10 text-accent'
-									: 'border-neutral-200 text-neutral-600 hover:bg-neutral-50'}"
-							>
-								<span
-									class="flex h-4 w-4 shrink-0 items-center justify-center rounded-full border {draftDepth ===
-									opt.value
-										? 'border-accent'
-										: 'border-neutral-300'}"
-								>
-									{#if draftDepth === opt.value}<span class="h-2 w-2 rounded-full bg-accent"></span>{/if}
-								</span>
-								{opt.label}
-							</button>
-						{/each}
-					</div>
+					<div class="mb-2.5 text-xs font-semibold text-neutral-700">Filter kedalaman akun</div>
+					<RadioGroup bind:value={draftDepth} options={depthOptions} label="Filter kedalaman akun" />
 				</div>
 			</div>
 
 			<div class="flex items-center gap-2 border-t border-neutral-100 px-5 py-4">
-				<button
-					type="button"
-					onclick={reset}
-					class="h-10 flex-1 cursor-pointer rounded-lg border border-neutral-200 text-[13px] font-medium text-neutral-600 transition-colors duration-150 hover:bg-neutral-50"
-				>
-					Hapus Filter
-				</button>
-				<button
-					type="button"
-					onclick={apply}
-					class="h-10 flex-1 cursor-pointer rounded-lg bg-accent text-[13px] font-semibold text-white shadow-sm transition-transform duration-150 hover:brightness-105 active:scale-[0.97]"
-				>
-					Terapkan
-				</button>
+				<Button variant="secondary" onclick={reset} class="flex-1">Hapus Filter</Button>
+				<Button variant="primary" onclick={apply} class="flex-1">Terapkan</Button>
 			</div>
 		</div>
 	</div>

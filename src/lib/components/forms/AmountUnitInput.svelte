@@ -12,22 +12,22 @@
 	} = $props();
 </script>
 
-<div class="flex h-9.5 items-stretch overflow-hidden rounded-[9px] border border-neutral-200 bg-white focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15">
+<div class="flex h-9.5 items-stretch overflow-hidden rounded-ctl border border-neutral-200 bg-white focus-within:border-accent focus-within:ring-2 focus-within:ring-accent/15">
 	{#if unit === 'rp'}
-		<span class="flex items-center pl-3 text-[13px] text-neutral-400">Rp</span>
+		<span class="flex items-center pl-3 text-sm text-neutral-400">Rp</span>
 	{/if}
 	<input
 		type="number"
 		min="0"
 		bind:value={amount}
 		{placeholder}
-		class="w-full min-w-0 bg-transparent px-2.5 text-right text-[13px] text-neutral-800 outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
+		class="w-full min-w-0 bg-transparent px-2.5 text-right text-sm text-neutral-800 outline-none tabular-nums [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none"
 	/>
 	<div class="flex shrink-0 border-l border-neutral-200">
 		<button
 			type="button"
 			onclick={() => (unit = 'rp')}
-			class="w-8 cursor-pointer text-[12.5px] font-semibold transition-colors duration-150 {unit === 'rp'
+			class="w-8 cursor-pointer text-xs font-semibold transition-colors duration-150 {unit === 'rp'
 				? 'bg-accent/10 text-accent'
 				: 'text-neutral-400 hover:bg-neutral-50'}"
 		>
@@ -36,7 +36,7 @@
 		<button
 			type="button"
 			onclick={() => (unit = 'pct')}
-			class="w-8 cursor-pointer border-l border-neutral-200 text-[12.5px] font-semibold transition-colors duration-150 {unit === 'pct'
+			class="w-8 cursor-pointer border-l border-neutral-200 text-xs font-semibold transition-colors duration-150 {unit === 'pct'
 				? 'bg-accent/10 text-accent'
 				: 'text-neutral-400 hover:bg-neutral-50'}"
 		>

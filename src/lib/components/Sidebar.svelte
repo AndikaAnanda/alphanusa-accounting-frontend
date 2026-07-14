@@ -7,7 +7,7 @@
 		$props();
 
 	function isActive(href: string) {
-		return page.url.pathname === href;
+		return page.url.pathname === href || page.url.pathname.startsWith(href + '/');
 	}
 </script>
 
@@ -16,7 +16,7 @@
 		<a
 			href={item.href}
 			onclick={onNavigate}
-			class="mb-0.5 flex items-center gap-2.5 rounded-[10px] px-3 py-2.5 text-[13.5px] font-medium transition-colors sm:py-2.25 {isActive(
+			class="mb-0.5 flex items-center gap-2.5 rounded-ctl px-3 py-2.5 text-[13.5px] font-medium transition-colors focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none sm:py-2.25 {isActive(
 				item.href
 			)
 				? 'bg-accent/10 font-semibold text-accent'
@@ -38,7 +38,7 @@
 >
 	<div class="flex h-15 shrink-0 items-center justify-between gap-2.75 border-b border-neutral-100 px-4 sm:px-5">
 		<a href="/dashboard" onclick={onNavigate} class="flex min-w-0 items-center gap-2.75">
-			<span class="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-[9px] bg-accent shadow-sm">
+			<span class="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-ctl bg-accent shadow-sm">
 				<span class="h-3 w-3 rounded-sm bg-white" style="transform:rotate(45deg)"></span>
 			</span>
 			<span class="flex flex-col leading-tight">
@@ -49,7 +49,7 @@
 		<button
 			type="button"
 			onclick={onNavigate}
-			class="flex h-8 w-8 items-center justify-center rounded-[9px] text-neutral-400 hover:bg-neutral-100 lg:hidden"
+			class="flex h-8 w-8 items-center justify-center rounded-ctl text-neutral-400 hover:bg-neutral-100 lg:hidden"
 			aria-label="Tutup menu"
 		>
 			<Icon name="close" size={17} />
@@ -67,15 +67,15 @@
 	</nav>
 
 	<div class="shrink-0 border-t border-neutral-100 px-3 py-2.5">
-		<div class="flex items-center gap-2.5 rounded-[10px] px-2.5 py-2 hover:bg-neutral-100">
+		<div class="flex items-center gap-2.5 rounded-ctl px-2.5 py-2 hover:bg-neutral-100">
 			<span
-				class="flex h-8 w-8 shrink-0 items-center justify-center rounded-[9px] bg-gradient-to-br from-accent to-emerald-600 text-[12.5px] font-semibold text-white"
+				class="flex h-8 w-8 shrink-0 items-center justify-center rounded-ctl bg-gradient-to-br from-accent to-emerald-600 text-xs font-semibold text-white"
 			>
 				AK
 			</span>
 			<div class="min-w-0 flex-1 leading-tight">
-				<div class="truncate text-[13px] font-semibold text-neutral-800">Andika Ananda</div>
-				<div class="truncate text-[11.5px] text-neutral-400">Admin</div>
+				<div class="truncate text-sm font-semibold text-neutral-800">Andika Ananda</div>
+				<div class="truncate text-2xs text-neutral-500">Admin</div>
 			</div>
 			<span class="text-neutral-300"><Icon name="dots" size={16} /></span>
 		</div>

@@ -5,12 +5,18 @@
 		trigger,
 		panel,
 		align = 'right',
-		panelClass = ''
+		panelClass = '',
+		chrome = true,
+		chromeClass = 'py-1.5'
 	}: {
 		trigger: Snippet<[{ open: boolean; toggle: () => void }]>;
 		panel: Snippet<[{ close: () => void }]>;
 		align?: 'left' | 'right';
 		panelClass?: string;
+		/** Render the standard dropdown-panel shell around the panel snippet. */
+		chrome?: boolean;
+		/** Extra classes (padding/size) applied to the shell; replaces the default `py-1.5`. */
+		chromeClass?: string;
 	} = $props();
 
 	let open = $state(false);
@@ -40,7 +46,13 @@
 				? 'right-0'
 				: 'left-0'} {panelClass}"
 		>
-			{@render panel({ close })}
+			{#if chrome}
+				<div class="rounded-xl border border-neutral-200 bg-white shadow-lg {chromeClass}">
+					{@render panel({ close })}
+				</div>
+			{:else}
+				{@render panel({ close })}
+			{/if}
 		</div>
 	{/if}
 </div>

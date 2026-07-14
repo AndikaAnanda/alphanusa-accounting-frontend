@@ -3,6 +3,7 @@
 	import Sidebar from '$lib/components/Sidebar.svelte';
 	import Topbar from '$lib/components/Topbar.svelte';
 	import CommandPalette from '$lib/components/CommandPalette.svelte';
+	import ToastHost from '$lib/components/ToastHost.svelte';
 	import { palette } from '$lib/stores/palette.svelte';
 
 	let { children } = $props();
@@ -47,3 +48,4 @@
 </div>
 
 <CommandPalette />
+<ToastHost />

@@ -90,14 +90,14 @@
 	}
 </script>
 
-<Popover align="left" panelClass="w-72">
+<Popover align="left" panelClass="w-72" chromeClass="p-3">
 	{#snippet trigger({ toggle, open })}
 		<button
 			type="button"
 			onclick={toggle}
 			aria-haspopup="dialog"
 			aria-expanded={open}
-			class="flex h-9.5 w-full cursor-pointer items-center justify-between gap-2 rounded-[9px] border bg-white px-3 text-left text-[13px] transition-colors duration-150 {open
+			class="flex h-9.5 w-full cursor-pointer items-center justify-between gap-2 rounded-ctl border bg-white px-3 text-left text-sm transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none {open
 				? 'border-accent ring-2 ring-accent/15'
 				: 'border-neutral-200 hover:border-neutral-300'}"
 		>
@@ -106,22 +106,22 @@
 		</button>
 	{/snippet}
 	{#snippet panel({ close })}
-		<div class="rounded-xl border border-neutral-200 bg-white p-3 shadow-lg">
+		<div>
 			<div class="mb-2 flex items-center justify-between">
 				<button
 					type="button"
 					onclick={prevMonth}
 					aria-label="Bulan sebelumnya"
-					class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-500 transition-colors duration-150 hover:bg-neutral-50"
+					class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-500 transition-colors duration-150 hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
 				>
 					<Icon name="chevron" size={15} class="rotate-90" />
 				</button>
-				<span class="text-[13px] font-semibold text-neutral-800">{MONTHS[viewMonth]} {viewYear}</span>
+				<span class="text-sm font-semibold text-neutral-800">{MONTHS[viewMonth]} {viewYear}</span>
 				<button
 					type="button"
 					onclick={nextMonth}
 					aria-label="Bulan berikutnya"
-					class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-500 transition-colors duration-150 hover:bg-neutral-50"
+					class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-500 transition-colors duration-150 hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
 				>
 					<Icon name="chevron" size={15} class="-rotate-90" />
 				</button>
@@ -134,7 +134,7 @@
 					<button
 						type="button"
 						onclick={() => pick(cell.iso, close)}
-						class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-[12.5px] tabular-nums transition-colors duration-150 {cell.iso ===
+						class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-[8px] text-xs tabular-nums transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none {cell.iso ===
 						value
 							? 'bg-accent font-semibold text-white'
 							: cell.iso === todayIso()

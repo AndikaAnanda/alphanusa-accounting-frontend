@@ -4,6 +4,7 @@
 	import type { ColumnDef, RowSelectionState, SortingState } from '@tanstack/svelte-table';
 	import Icon from './Icon.svelte';
 	import Badge from './Badge.svelte';
+	import Popover from './Popover.svelte';
 	import { tableFeaturesConfig, type AppTableFeatures } from '$lib/tanstack';
 	import type { DataRow, TableColumn } from '$lib/types';
 
@@ -22,6 +23,10 @@
 	} = $props();
 
 	let sorting = $state<SortingState>(initialSort);
+
+	// Rows removed via the row menu — local-only until a backend exists.
+	let removedIds = $state<string[]>([]);
+	const visibleRows = $derived(rows.filter((r) => !removedIds.includes(r.id)));
 
 	// Group marker rows (section headers) aren't sortable data — when any exist we
 	// keep insertion order so sections stay intact.
@@ -43,7 +48,7 @@
 	const table = createTable({
 		features: tableFeaturesConfig,
 		get data() {
-			return rows;
+			return visibleRows;
 		},
 		get columns() {
 			return tanstackColumns;
@@ -71,7 +76,7 @@
 	function cellColor(color?: string): { class: string; style: string } {
 		if (!color) return { class: 'text-neutral-800', style: '' };
 		if (color === 'accent') return { class: 'text-accent', style: '' };
-		if (color === 'muted') return { class: 'text-neutral-400', style: '' };
+		if (color === 'muted') return { class: 'text-neutral-500', style: '' };
 		return { class: '', style: `color:${color}` };
 	}
 
@@ -87,7 +92,7 @@
 						<button
 							type="button"
 							onclick={() => table.toggleAllRowsSelected()}
-							class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border {table.getIsAllRowsSelected()
+							class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none {table.getIsAllRowsSelected()
 								? 'border-accent bg-accent text-white'
 								: 'border-neutral-300 bg-white text-transparent'}"
 							aria-label="Pilih semua baris"
@@ -102,7 +107,7 @@
 					{@const sorted = tcol?.getIsSorted?.()}
 					<th
 						onclick={canSort ? tcol?.getToggleSortingHandler() : undefined}
-						class="px-3.5 py-2.5 text-[11.5px] font-semibold tracking-wide whitespace-nowrap text-neutral-500 uppercase {col.align ===
+						class="px-3.5 py-2.5 text-2xs font-semibold tracking-wide whitespace-nowrap text-neutral-500 uppercase {col.align ===
 						'right'
 							? 'text-right'
 							: 'text-left'} {canSort ? 'cursor-pointer select-none hover:text-neutral-700' : ''}"
@@ -115,13 +120,18 @@
 			</tr>
 		</thead>
 		<tbody>
+			{#if table.getRowModel().rows.length === 0}
+				<tr>
+					<td colspan={colSpan} class="px-4 py-10 text-center text-sm text-neutral-500"> Tidak ada data yang cocok. </td>
+				</tr>
+			{/if}
 			{#each table.getRowModel().rows as row (row.id)}
 				{@const dr = row.original}
 				{#if dr.group}
 					<tr>
 						<td
 							colspan={colSpan}
-							class="border-t border-b border-neutral-100 bg-neutral-50 px-4.5 py-2.5 text-[11.5px] font-bold tracking-wider text-neutral-600 uppercase"
+							class="border-t border-b border-neutral-100 bg-neutral-50 px-4.5 py-2.5 text-2xs font-bold tracking-wider text-neutral-600 uppercase"
 						>
 							{dr.group}
 						</td>
@@ -141,7 +151,7 @@
 										e.stopPropagation();
 										row.toggleSelected();
 									}}
-									class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border {row.getIsSelected()
+									class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none {row.getIsSelected()
 										? 'border-accent bg-accent text-white'
 										: 'border-neutral-300 bg-white text-transparent'}"
 									aria-label="Pilih baris"
@@ -161,7 +171,7 @@
 								{:else}
 									{@const c = cellColor(cell.color)}
 									<div
-										class="text-[13px] {c.class}"
+										class="text-sm {c.class}"
 										style="font-weight:{cell.weight ?? 500};{cell.mono
 											? 'font-family:var(--font-mono)'
 											: ''};{c.style}"
@@ -169,19 +179,55 @@
 										{cell.text}
 									</div>
 									{#if cell.sub}
-										<div class="mt-0.5 text-[11.5px] font-normal text-neutral-400">{cell.sub}</div>
+										<div class="mt-0.5 text-2xs font-normal text-neutral-500">{cell.sub}</div>
 									{/if}
 								{/if}
 							</td>
 						{/each}
 						<td class="border-b border-neutral-100 px-3 py-3">
-							<span
-								onclick={(e) => e.stopPropagation()}
-								role="presentation"
-								class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-300 hover:bg-neutral-100 hover:text-neutral-600"
-							>
-								<Icon name="dots" size={16} />
-							</span>
+							<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
+							<div onclick={(e) => e.stopPropagation()} class="flex justify-center">
+								<Popover align="right" panelClass="w-44">
+									{#snippet trigger({ toggle, open })}
+										<button
+											type="button"
+											onclick={toggle}
+											aria-haspopup="menu"
+											aria-expanded={open}
+											aria-label="Opsi baris"
+											class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
+										>
+											<Icon name="dots" size={16} />
+										</button>
+									{/snippet}
+									{#snippet panel({ close })}
+										<div>
+											{#if dr.href}
+												<button
+													type="button"
+													onclick={() => {
+														close();
+														goto(dr.href!);
+													}}
+													class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
+												>
+													Lihat detail
+												</button>
+											{/if}
+											<button
+												type="button"
+												onclick={() => {
+													close();
+													removedIds = [...removedIds, dr.id];
+												}}
+												class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm text-red-600 transition-colors duration-150 hover:bg-red-50"
+											>
+												Hapus
+											</button>
+										</div>
+									{/snippet}
+								</Popover>
+							</div>
 						</td>
 					</tr>
 				{/if}

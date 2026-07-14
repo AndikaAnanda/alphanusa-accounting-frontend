@@ -81,7 +81,7 @@
 						<button
 							type="button"
 							onclick={() => select(item.href)}
-							class="flex w-full items-center gap-3 rounded-[9px] px-2.75 py-2.25 text-left hover:bg-neutral-100"
+							class="flex w-full items-center gap-3 rounded-ctl px-2.75 py-2.25 text-left hover:bg-neutral-100"
 						>
 							<span class="flex h-7.5 w-7.5 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-600">
 								<Icon name={item.icon} size={16} />
@@ -91,13 +91,13 @@
 					{/each}
 				{/each}
 				{#if groups.length === 0}
-					<div class="px-3 py-6 text-center text-[13px] text-neutral-400">Tidak ada hasil.</div>
+					<div class="px-3 py-6 text-center text-sm text-neutral-400">Tidak ada hasil.</div>
 				{/if}
 			</div>
 			<div class="flex items-center gap-4 border-t border-neutral-100 bg-neutral-50 px-4.5 py-2.5">
-				<span class="text-[11.5px] text-neutral-400">↑↓ navigasi</span>
-				<span class="text-[11.5px] text-neutral-400">↵ pilih</span>
-				<span class="ml-auto text-[11.5px] text-neutral-400">Alphanusa Command</span>
+				<span class="text-2xs text-neutral-400">↑↓ navigasi</span>
+				<span class="text-2xs text-neutral-400">↵ pilih</span>
+				<span class="ml-auto text-2xs text-neutral-400">Alphanusa Command</span>
 			</div>
 		</div>
 	</div>

@@ -83,7 +83,19 @@ export interface DataRow {
 	group?: string;
 	href?: string;
 	searchable: string;
+	meta?: Record<string, string>;
 	cells: Cell[];
+}
+
+export interface FilterOption {
+	value: string;
+	label: string;
+}
+
+export interface DataFilterGroup {
+	key: string;
+	label: string;
+	options: FilterOption[];
 }
 
 export type TxStatus = 'lunas' | 'belum' | 'sebagian' | 'telat';
@@ -116,6 +128,7 @@ export interface TxPageConfig {
 	savedFilter: string;
 	summary: SummaryCard[];
 	tabs: Tab[];
+	filterGroups?: DataFilterGroup[];
 	rows: TxRow[];
 }
 
@@ -128,6 +141,8 @@ export interface DataPageConfig {
 	secondaryHref?: string;
 	secondaryIcon?: IconName;
 	moreActions?: { label: string; href: string }[];
+	filterGroups?: DataFilterGroup[];
+	downloadActions?: { label: string; href?: string }[];
 	hasTabs: boolean;
 	tabs: Tab[];
 	summaryGrid: string;

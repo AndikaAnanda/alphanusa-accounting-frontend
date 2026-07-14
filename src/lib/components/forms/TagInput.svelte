@@ -12,6 +12,7 @@
 		placeholder?: string;
 	} = $props();
 
+	const uid = $props.id();
 	let query = $state('');
 
 	const filtered = $derived(
@@ -34,7 +35,7 @@
 <Popover align="left" panelClass="w-full min-w-56">
 	{#snippet trigger({ toggle, open })}
 		<div
-			class="flex min-h-9.5 w-full flex-wrap items-center gap-1.5 rounded-[9px] border bg-white px-2.5 py-1.5 transition-colors duration-150 {open
+			class="flex min-h-9.5 w-full flex-wrap items-center gap-1.5 rounded-ctl border bg-white px-2.5 py-1.5 transition-colors duration-150 {open
 				? 'border-accent ring-2 ring-accent/15'
 				: 'border-neutral-200 hover:border-neutral-300'}"
 		>
@@ -56,23 +57,33 @@
 			<input
 				bind:value={query}
 				{placeholder}
+				role="combobox"
+				aria-expanded={open}
+				aria-controls="taginput-panel-{uid}"
+				aria-autocomplete="list"
 				onfocus={() => {
 					if (!open) toggle();
 				}}
 				oninput={() => {
 					if (!open) toggle();
 				}}
-				class="h-6.5 min-w-28 flex-1 bg-transparent text-[13px] text-neutral-800 outline-none placeholder:text-neutral-400"
+				class="h-6.5 min-w-28 flex-1 bg-transparent text-sm text-neutral-800 outline-none placeholder:text-neutral-400"
 			/>
 		</div>
 	{/snippet}
 	{#snippet panel({ close })}
-		<div class="max-h-64 overflow-y-auto rounded-xl border border-neutral-200 bg-white py-1.5 shadow-lg">
+		<div
+			id="taginput-panel-{uid}"
+			role="listbox"
+			class="max-h-64 overflow-y-auto"
+		>
 			{#each filtered as tag (tag)}
 				<button
 					type="button"
+					role="option"
+					aria-selected="false"
 					onclick={() => addTag(tag, close)}
-					class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-[13px] text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
+					class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm text-neutral-700 transition-colors duration-150 hover:bg-neutral-50 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
 				>
 					{tag}
 				</button>
@@ -82,13 +93,13 @@
 					<button
 						type="button"
 						onclick={() => addTag(query.trim(), close)}
-						class="flex w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-[13px] font-semibold text-accent transition-colors duration-150 hover:bg-accent/5"
+						class="flex w-full cursor-pointer items-center gap-2 px-3.5 py-2 text-left text-sm font-semibold text-accent transition-colors duration-150 hover:bg-accent/5"
 					>
 						<Icon name="plus" size={14} />Buat tag baru: “{query.trim()}”
 					</button>
 				</div>
 			{:else if !filtered.length}
-				<div class="px-3.5 py-2 text-[12.5px] text-neutral-400">
+				<div class="px-3.5 py-2 text-xs text-neutral-400">
 					{selected.length ? 'Semua tag sudah dipilih' : 'Tidak ada tag'}
 				</div>
 			{/if}

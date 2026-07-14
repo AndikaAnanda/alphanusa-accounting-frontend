@@ -13,6 +13,18 @@
 	--color-ink: #131922;
 	--color-surface: #f4f5f7;
 	--color-surface-2: #eceef1;
+
+	/* Type scale — matches the app's workhorse sizes (body 13px, label 12.5px,
+	   micro-label 11.5px). Line-height 1.5 preserves the pre-token rendering. */
+	--text-2xs: 11.5px;
+	--text-2xs--line-height: 1.5;
+	--text-xs: 12.5px;
+	--text-xs--line-height: 1.5;
+	--text-sm: 13px;
+	--text-sm--line-height: 1.5;
+
+	/* Standard control radius (inputs, buttons, dropdown triggers). */
+	--radius-ctl: 9px;
 }
 
 @keyframes alphanusa-pop {

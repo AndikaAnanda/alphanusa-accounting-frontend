@@ -46,13 +46,13 @@
 	{@const c = toneClasses[t.tone]}
 	<div class="overflow-hidden rounded-xl border {c.border}">
 		<div class="flex items-center justify-between {c.header} px-3.5 py-2.5">
-			<span class="text-[13px] font-semibold">{t.label}</span>
+			<span class="text-sm font-semibold">{t.label}</span>
 			<span class="flex h-5.5 w-5.5 items-center justify-center rounded-full {c.badge} text-[11px] font-bold text-white">
 				{t.data.count}
 			</span>
 		</div>
 		<div class="bg-white px-3.5 py-3.5">
-			<div class="mb-1 text-[11.5px] text-neutral-400">Total</div>
+			<div class="mb-1 text-2xs text-neutral-400">Total</div>
 			<div class="mb-2 text-[17px] font-bold text-accent tabular-nums">{formatCurrency(t.data.total)}</div>
 			<a
 				href={summary.href}
@@ -74,13 +74,13 @@
 					<button
 						type="button"
 						onclick={toggle}
-						class="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-[12.5px] font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
+						class="flex h-8.5 cursor-pointer items-center gap-1.5 rounded-lg border border-neutral-200 bg-white px-3 text-xs font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
 					>
 						{periodLabel}<Icon name="chevron" size={13} class="text-neutral-400" />
 					</button>
 				{/snippet}
 				{#snippet panel({ close })}
-					<div class="w-44 overflow-hidden rounded-xl border border-neutral-200 bg-white py-1.5 shadow-lg">
+					<div class="w-44 overflow-hidden">
 						{#each periodOptions as opt (opt.value)}
 							<button
 								type="button"
@@ -88,7 +88,7 @@
 									period = opt.value;
 									close();
 								}}
-								class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-[13px] transition-colors duration-150 {period ===
+								class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm transition-colors duration-150 {period ===
 								opt.value
 									? 'font-semibold text-accent'
 									: 'text-neutral-600 hover:bg-neutral-50'}"

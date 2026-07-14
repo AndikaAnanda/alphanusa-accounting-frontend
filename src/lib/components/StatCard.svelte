@@ -12,12 +12,12 @@
 </script>
 
 <div class="flex items-center gap-3.5 rounded-2xl border border-neutral-200 bg-white p-4 shadow-sm">
-	<span class="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-[10px] {toneClasses[stat.tone]}">
+	<span class="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-ctl {toneClasses[stat.tone]}">
 		<Icon name={stat.icon} size={18} />
 	</span>
 	<div class="min-w-0">
-		<div class="mb-0.5 text-[12.5px] text-neutral-500">{stat.label}</div>
+		<div class="mb-0.5 text-xs text-neutral-500">{stat.label}</div>
 		<div class="text-lg font-bold tracking-tight text-neutral-900 tabular-nums">{stat.value}</div>
 	</div>
-	<span class="ml-auto whitespace-nowrap text-[11.5px] text-neutral-400">{stat.sub}</span>
+	<span class="ml-auto whitespace-nowrap text-2xs text-neutral-500">{stat.sub}</span>
 </div>

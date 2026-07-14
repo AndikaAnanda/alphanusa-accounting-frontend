@@ -410,6 +410,13 @@ export function fetchTransactionsMock(type: TxType): TxPageConfig {
 		...meta[type],
 		summary: summary[type],
 		tabs: TABS[type],
+		filterGroups: [
+			{
+				key: 'status',
+				label: 'Status pembayaran',
+				options: (Object.keys(STATUS_LABEL) as TxStatus[]).map((s) => ({ value: s, label: STATUS_LABEL[s] }))
+			}
+		],
 		rows: ROWS[type]
 	};
 }

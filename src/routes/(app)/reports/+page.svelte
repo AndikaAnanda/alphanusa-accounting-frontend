@@ -34,15 +34,18 @@
 			<p class="text-[13.5px] text-neutral-500">Semua laporan keuangan dalam satu tempat</p>
 		</div>
 		<div class="flex flex-wrap gap-2">
+			<!-- Global period & export pending implementation — disabled so they don't read as functional. -->
 			<button
 				type="button"
-				class="flex h-9.5 items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+				disabled
+				class="flex h-9.5 cursor-not-allowed items-center gap-2 rounded-ctl border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-700 opacity-50"
 			>
 				<Icon name="calendar" size={15} class="text-neutral-400" />1 – 31 Juli 2026<Icon name="chevron" size={15} class="text-neutral-400" />
 			</button>
 			<button
 				type="button"
-				class="flex h-9.5 items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 hover:bg-neutral-50"
+				disabled
+				class="flex h-9.5 cursor-not-allowed items-center gap-2 rounded-ctl border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-700 opacity-50"
 			>
 				<Icon name="download" size={15} class="text-neutral-400" />Ekspor
 			</button>
@@ -67,19 +70,19 @@
 		{#each items as it (it.title)}
 			<div class="flex flex-col rounded-[14px] border border-neutral-200 bg-white p-4.5 shadow-sm transition-shadow hover:border-accent/25 hover:shadow-md">
 				<div class="mb-3 flex items-start gap-3.25">
-					<span class="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-[10px] bg-accent/10 text-accent">
+					<span class="flex h-9.5 w-9.5 shrink-0 items-center justify-center rounded-ctl bg-accent/10 text-accent">
 						<Icon name={it.icon} size={18} />
 					</span>
 					<div class="min-w-0 pt-px">
 						<div class="mb-1 text-[14.5px] font-semibold text-neutral-800">{it.title}</div>
-						<p class="text-[12.5px] leading-relaxed text-neutral-500">{it.desc}</p>
+						<p class="text-xs leading-relaxed text-neutral-500">{it.desc}</p>
 					</div>
 				</div>
 				<div class="mt-auto pl-12.75">
 					{#if it.isExport}
 						<button
 							type="button"
-							class="inline-flex h-8.5 cursor-pointer items-center gap-1.75 rounded-[9px] border border-neutral-200 bg-white px-3.5 text-[12.5px] font-semibold text-accent transition-colors duration-150 hover:bg-neutral-50"
+							class="inline-flex h-8.5 cursor-pointer items-center gap-1.75 rounded-ctl border border-neutral-200 bg-white px-3.5 text-xs font-semibold text-accent transition-colors duration-150 hover:bg-neutral-50"
 						>
 							<Icon name="download" size={14} />
 							Ekspor laporan
@@ -87,7 +90,7 @@
 					{:else}
 						<a
 							href="/reports/{it.slug}"
-							class="inline-flex h-8.5 cursor-pointer items-center gap-1.75 rounded-[9px] border border-neutral-200 bg-white px-3.5 text-[12.5px] font-semibold text-accent transition-colors duration-150 hover:bg-neutral-50"
+							class="inline-flex h-8.5 cursor-pointer items-center gap-1.75 rounded-ctl border border-neutral-200 bg-white px-3.5 text-xs font-semibold text-accent transition-colors duration-150 hover:bg-neutral-50"
 						>
 							Lihat laporan
 						</a>

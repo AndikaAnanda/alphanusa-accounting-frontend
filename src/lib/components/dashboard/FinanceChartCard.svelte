@@ -113,7 +113,7 @@
 	<div class="mb-1.5 flex flex-wrap items-start justify-between gap-y-2">
 		<div>
 			<h3 class="mb-0.5 text-[15px] font-semibold text-neutral-900">{title}</h3>
-			<p class="text-[12.5px] text-neutral-400">{subtitle}</p>
+			<p class="text-xs text-neutral-400">{subtitle}</p>
 		</div>
 		<div class="flex flex-wrap items-center gap-3">
 			<div class="flex flex-wrap gap-3">

@@ -119,7 +119,7 @@
 	<div class="relative h-[300px] p-4">
 		<!-- toolbar -->
 		<div class="mb-3 flex items-center justify-between">
-			<span class="text-[12.5px] font-semibold text-neutral-800">Faktur Penjualan</span>
+			<span class="text-xs font-semibold text-neutral-800">Faktur Penjualan</span>
 			<span
 				class="flex items-center gap-1 rounded-lg bg-accent px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-sm transition-transform duration-150 {createPressed
 					? 'scale-95 brightness-95'
@@ -133,7 +133,7 @@
 		<div class="space-y-2">
 			{#if savedRowVisible}
 				<div
-					class="flex items-center gap-2.5 rounded-[10px] border px-3 py-2.5 {rowFlash
+					class="flex items-center gap-2.5 rounded-ctl border px-3 py-2.5 {rowFlash
 						? 'animate-alphanusa-rise border-accent/40 bg-accent/5 ring-2 ring-accent/20'
 						: 'border-neutral-200'}"
 				>
@@ -141,23 +141,23 @@
 						<Icon name="sales" size={14} />
 					</span>
 					<div class="min-w-0 flex-1">
-						<div class="text-[11.5px] font-semibold text-neutral-800">{newRow.no}</div>
+						<div class="text-2xs font-semibold text-neutral-800">{newRow.no}</div>
 						<div class="truncate text-[10px] text-neutral-400">{newRow.party}</div>
 					</div>
-					<span class="font-mono text-[11.5px] font-bold text-neutral-900 tabular-nums">{newRow.amount}</span>
+					<span class="font-mono text-2xs font-bold text-neutral-900 tabular-nums">{newRow.amount}</span>
 					<Badge text={newRow.status} tone={newRow.tone} dot />
 				</div>
 			{/if}
 			{#each baseRows as r (r.no)}
-				<div class="flex items-center gap-2.5 rounded-[10px] border border-neutral-200 px-3 py-2.5">
+				<div class="flex items-center gap-2.5 rounded-ctl border border-neutral-200 px-3 py-2.5">
 					<span class="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-neutral-100 text-neutral-500">
 						<Icon name="sales" size={14} />
 					</span>
 					<div class="min-w-0 flex-1">
-						<div class="text-[11.5px] font-semibold text-neutral-800">{r.no}</div>
+						<div class="text-2xs font-semibold text-neutral-800">{r.no}</div>
 						<div class="truncate text-[10px] text-neutral-400">{r.party}</div>
 					</div>
-					<span class="font-mono text-[11.5px] font-bold text-neutral-900 tabular-nums">{r.amount}</span>
+					<span class="font-mono text-2xs font-bold text-neutral-900 tabular-nums">{r.amount}</span>
 					<Badge text={r.status} tone={r.tone} dot />
 				</div>
 			{/each}
@@ -168,12 +168,12 @@
 			<div class="animate-alphanusa-fade absolute inset-x-4 top-[46px] bottom-4 rounded-xl border border-neutral-200 bg-white p-3.5 shadow-lg">
 				<div class="mb-3 flex items-center gap-2">
 					<span class="flex h-6 w-6 items-center justify-center rounded-md bg-accent/10 text-accent"><Icon name="plus" size={13} /></span>
-					<span class="text-[12.5px] font-semibold text-neutral-800">Faktur Penjualan Baru</span>
+					<span class="text-xs font-semibold text-neutral-800">Faktur Penjualan Baru</span>
 				</div>
 
 				<div class="mb-2.5">
 					<div class="mb-1 text-[10px] font-medium text-neutral-400">Pelanggan</div>
-					<div class="flex h-8 items-center rounded-lg border border-neutral-200 bg-neutral-50/60 px-2.5 text-[11.5px]">
+					<div class="flex h-8 items-center rounded-lg border border-neutral-200 bg-neutral-50/60 px-2.5 text-2xs">
 						{#if customerFilled}
 							<span class="animate-alphanusa-rise font-medium text-neutral-800">PT Cahaya Abadi</span>
 						{:else}
@@ -185,7 +185,7 @@
 
 				<div class="mb-3">
 					<div class="mb-1 text-[10px] font-medium text-neutral-400">Total tagihan</div>
-					<div class="flex h-8 items-center rounded-lg border border-neutral-200 bg-neutral-50/60 px-2.5 text-[11.5px]">
+					<div class="flex h-8 items-center rounded-lg border border-neutral-200 bg-neutral-50/60 px-2.5 text-2xs">
 						{#if totalFilled}
 							<span class="animate-alphanusa-rise font-mono font-semibold text-neutral-900 tabular-nums">Rp 42.000.000</span>
 						{:else}

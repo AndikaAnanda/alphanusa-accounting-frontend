@@ -44,7 +44,7 @@
 <div class="mx-auto max-w-300 px-4 pt-5 pb-9 sm:px-6 sm:pt-6 sm:pb-11 lg:px-7">
 	<a
 		href="/reports"
-		class="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-[12.5px] font-medium text-neutral-500 transition-colors duration-150 hover:text-accent"
+		class="mb-3 inline-flex cursor-pointer items-center gap-1.5 text-xs font-medium text-neutral-500 transition-colors duration-150 hover:text-accent"
 	>
 		<Icon name="arrow" size={13} class="rotate-180" />Kembali ke Laporan
 	</a>
@@ -52,7 +52,7 @@
 	<div class="mb-5 flex flex-wrap items-start justify-between gap-4">
 		<div class="max-w-160">
 			<h1 class="mb-1 text-xl font-bold tracking-tight text-neutral-900 sm:text-[23px]">{report.title}</h1>
-			<p class="text-[13px] leading-relaxed text-neutral-500">{report.desc}</p>
+			<p class="text-sm leading-relaxed text-neutral-500">{report.desc}</p>
 		</div>
 	</div>
 
@@ -67,7 +67,7 @@
 				<button
 					type="button"
 					onclick={() => (filterOpen = true)}
-					class="flex h-9.5 cursor-pointer items-center gap-2 rounded-[10px] border px-3.5 text-[13px] font-medium transition-colors duration-150 {filterActive
+					class="flex h-9.5 cursor-pointer items-center gap-2 rounded-ctl border px-3.5 text-sm font-medium transition-colors duration-150 {filterActive
 						? 'border-accent/40 bg-accent/10 text-accent'
 						: 'border-neutral-200 bg-white text-neutral-700 hover:bg-neutral-50'}"
 				>
@@ -79,7 +79,7 @@
 					type="button"
 					onclick={() => (fullscreen = !fullscreen)}
 					aria-label={fullscreen ? 'Keluar layar penuh' : 'Layar penuh'}
-					class="flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-[10px] border border-neutral-200 bg-white text-neutral-500 transition-colors duration-150 hover:bg-neutral-50"
+					class="flex h-9.5 w-9.5 cursor-pointer items-center justify-center rounded-ctl border border-neutral-200 bg-white text-neutral-500 transition-colors duration-150 hover:bg-neutral-50"
 				>
 					<Icon name={fullscreen ? 'collapse' : 'expand'} size={15} />
 				</button>
@@ -88,18 +88,18 @@
 						<button
 							type="button"
 							onclick={toggle}
-							class="flex h-9.5 cursor-pointer items-center gap-2 rounded-[10px] border border-neutral-200 bg-white px-3.5 text-[13px] font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
+							class="flex h-9.5 cursor-pointer items-center gap-2 rounded-ctl border border-neutral-200 bg-white px-3.5 text-sm font-medium text-neutral-700 transition-colors duration-150 hover:bg-neutral-50"
 						>
 							<Icon name="download" size={15} class="text-neutral-400" />Ekspor<Icon name="chevron" size={15} class="text-neutral-400" />
 						</button>
 					{/snippet}
 					{#snippet panel({ close })}
-						<div class="w-40 overflow-hidden rounded-xl border border-neutral-200 bg-white py-1.5 shadow-lg">
+						<div class="w-40 overflow-hidden">
 							{#each ['PDF', 'Excel (XLSX)', 'CSV'] as fmt (fmt)}
 								<button
 									type="button"
 									onclick={close}
-									class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-[13px] text-neutral-600 transition-colors duration-150 hover:bg-neutral-50"
+									class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm text-neutral-600 transition-colors duration-150 hover:bg-neutral-50"
 								>
 									{fmt}
 								</button>
