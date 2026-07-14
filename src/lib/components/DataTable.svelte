@@ -187,7 +187,7 @@
 						<td class="border-b border-neutral-100 px-3 py-3">
 							<!-- svelte-ignore a11y_no_static_element_interactions, a11y_click_events_have_key_events -->
 							<div onclick={(e) => e.stopPropagation()} class="flex justify-center">
-								<Popover align="right" panelClass="w-44">
+								<Popover align="right" panelClass="w-44" portalPanel>
 									{#snippet trigger({ toggle, open })}
 										<button
 											type="button"

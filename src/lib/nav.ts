@@ -20,7 +20,15 @@ export const navMain: NavItem[] = [
 ];
 
 export const navTx: NavItem[] = [
-	{ href: '/cash-bank', label: 'Kas & Bank', icon: 'bank' },
+	{
+		href: '/cash-bank',
+		label: 'Kas & Bank',
+		icon: 'bank',
+		children: [
+			{ href: '/cash-bank/reconciliation', label: 'Aturan Rekonsiliasi' },
+			{ href: '/cash-bank/reconciliation/new', label: 'Aturan Rekonsiliasi Baru' }
+		]
+	},
 	{
 		href: '/sales',
 		label: 'Penjualan',

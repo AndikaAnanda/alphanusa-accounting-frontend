@@ -28,7 +28,7 @@
 	}
 </script>
 
-<Popover align="right" panelClass="w-60">
+<Popover align="right" panelClass="w-60" portalPanel>
 	{#snippet trigger({ toggle, open })}
 		<button
 			type="button"
@@ -47,7 +47,7 @@
 		</button>
 	{/snippet}
 	{#snippet panel({ close })}
-		<div>
+		<div role="menu">
 			{#each items as item (item.label)}
 				{#if item.disabled}
 					<span class="flex w-full cursor-not-allowed items-center px-3.5 py-2 text-left text-sm text-neutral-400 opacity-50">

@@ -111,6 +111,7 @@ export function kasbankMock(): DataPageConfig {
 		subtitle: 'Saldo, transfer, dan rekonsiliasi kas & bank',
 		primaryLabel: 'Buat transaksi',
 		secondaryLabel: 'Rekonsiliasi',
+		secondaryHref: '/cash-bank/reconciliation',
 		secondaryIcon: 'status',
 		hasTabs: false,
 		tabs: [],
