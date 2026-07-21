@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import 'tw-animate-css';
 
 @theme {
 	--font-sans:
@@ -25,6 +26,32 @@
 
 	/* Standard control radius (inputs, buttons, dropdown triggers). */
 	--radius-ctl: 9px;
+
+	/* shadcn-svelte semantic tokens, aliased onto the Alphanusa brand palette so
+	   shadcn-idiomatic utilities (bg-primary, text-muted-foreground, border-border,
+	   ring-ring, bg-destructive …) resolve to the existing look. Note: the brand's
+	   `accent` (#2f6bff blue) is intentionally kept as-is and mapped to `primary`;
+	   shadcn's own neutral "accent" hover surface is expressed via neutral-* to
+	   avoid a naming clash. */
+	--color-background: #ffffff;
+	--color-foreground: var(--color-ink);
+	--color-card: #ffffff;
+	--color-card-foreground: var(--color-ink);
+	--color-popover: #ffffff;
+	--color-popover-foreground: var(--color-ink);
+	--color-primary: var(--color-accent);
+	--color-primary-foreground: var(--color-accent-content);
+	--color-secondary: #f4f5f7;
+	--color-secondary-foreground: var(--color-ink);
+	--color-muted: #f4f5f7;
+	--color-muted-foreground: #6b7280;
+	--color-border: #e5e7eb;
+	--color-input: #e5e7eb;
+	--color-ring: var(--color-accent);
+	--color-destructive: #dc2626;
+	--color-destructive-foreground: #ffffff;
+
+	--radius: var(--radius-ctl);
 }
 
 @keyframes alphanusa-pop {

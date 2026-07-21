@@ -1,5 +1,7 @@
 <script lang="ts">
+	import { cn } from '$lib/utils';
+
 	let { class: extra = '' }: { class?: string } = $props();
 </script>
 
-<div class="animate-pulse rounded-lg bg-neutral-200/70 {extra}"></div>
+<div class={cn('animate-pulse rounded-md bg-muted', extra)}></div>

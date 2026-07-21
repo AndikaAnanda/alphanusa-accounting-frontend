@@ -91,7 +91,7 @@
 				class="animate-alphanusa-pop z-50 {panelClass}"
 			>
 				{#if chrome}
-					<div class="rounded-xl border border-neutral-200 bg-white shadow-lg {chromeClass}">
+					<div class="rounded-xl border border-border bg-popover shadow-lg {chromeClass}">
 						{@render panel({ close })}
 					</div>
 				{:else}
@@ -103,7 +103,7 @@
 				class="animate-alphanusa-pop absolute z-30 mt-2 {align === 'right' ? 'right-0' : 'left-0'} {panelClass}"
 			>
 				{#if chrome}
-					<div class="rounded-xl border border-neutral-200 bg-white shadow-lg {chromeClass}">
+					<div class="rounded-xl border border-border bg-popover shadow-lg {chromeClass}">
 						{@render panel({ close })}
 					</div>
 				{:else}

@@ -92,9 +92,9 @@
 						<button
 							type="button"
 							onclick={() => table.toggleAllRowsSelected()}
-							class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none {table.getIsAllRowsSelected()
-								? 'border-accent bg-accent text-white'
-								: 'border-neutral-300 bg-white text-transparent'}"
+							class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none {table.getIsAllRowsSelected()
+								? 'border-primary bg-primary text-primary-foreground'
+								: 'border-input bg-background text-transparent'}"
 							aria-label="Pilih semua baris"
 						>
 							{#if table.getIsAllRowsSelected()}<Icon name="check" size={13} />{/if}
@@ -151,9 +151,9 @@
 										e.stopPropagation();
 										row.toggleSelected();
 									}}
-									class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none {row.getIsSelected()
-										? 'border-accent bg-accent text-white'
-										: 'border-neutral-300 bg-white text-transparent'}"
+									class="flex h-4.5 w-4.5 cursor-pointer items-center justify-center rounded-[5px] border shadow-sm transition-colors focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none {row.getIsSelected()
+										? 'border-primary bg-primary text-primary-foreground'
+										: 'border-input bg-background text-transparent'}"
 									aria-label="Pilih baris"
 								>
 									{#if row.getIsSelected()}<Icon name="check" size={13} />{/if}
@@ -195,7 +195,7 @@
 											aria-haspopup="menu"
 											aria-expanded={open}
 											aria-label="Opsi baris"
-											class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:outline-none"
+											class="flex h-7 w-7 cursor-pointer items-center justify-center rounded-[7px] text-neutral-400 hover:bg-neutral-100 hover:text-neutral-600 focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:outline-none"
 										>
 											<Icon name="dots" size={16} />
 										</button>
@@ -220,7 +220,7 @@
 													close();
 													removedIds = [...removedIds, dr.id];
 												}}
-												class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm text-red-600 transition-colors duration-150 hover:bg-red-50"
+												class="flex w-full cursor-pointer items-center px-3.5 py-2 text-left text-sm text-destructive transition-colors duration-150 hover:bg-destructive/10"
 											>
 												Hapus
 											</button>

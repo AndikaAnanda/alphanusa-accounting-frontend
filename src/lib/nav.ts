@@ -53,7 +53,10 @@ export const navMaster: NavItem[] = [
 		children: [
 			{ href: '/accounts/new', label: 'Akun Baru' },
 			{ href: '/accounts/opening-balance', label: 'Saldo Awal' },
-			{ href: '/accounts/opening-balance/edit', label: 'Ubah Saldo Awal' }
+			{ href: '/accounts/opening-balance/edit', label: 'Ubah Saldo Awal' },
+			{ href: '/accounts/close-period', label: 'Tutup Buku & Kunci Periode' },
+			{ href: '/accounts/close-period/lock-period', label: 'Kunci Periode Baru' },
+			{ href: '/accounts/close-period/book-closing', label: 'Tutup Buku Baru' }
 		]
 	}
 ];

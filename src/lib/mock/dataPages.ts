@@ -410,7 +410,7 @@ export function akunMock(): DataPageConfig {
 		secondaryIcon: 'journal',
 		moreActions: [
 			{ label: 'Atur Saldo Awal', href: '/accounts/opening-balance' },
-			{ label: 'Tutup Buku & Kunci Periode', href: '/accounts' } // placeholder until that page is built
+			{ label: 'Tutup Buku & Kunci Periode', href: '/accounts/close-period' }
 		],
 		filterGroups: [
 			{

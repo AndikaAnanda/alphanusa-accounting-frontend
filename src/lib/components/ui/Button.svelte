@@ -1,5 +1,6 @@
 <script lang="ts">
 	import type { Snippet } from 'svelte';
+	import { cn } from '$lib/utils';
 
 	let {
 		variant = 'secondary',
@@ -20,15 +21,16 @@
 	} = $props();
 
 	const base =
-		'inline-flex cursor-pointer items-center justify-center gap-2 rounded-ctl transition-colors duration-150 focus-visible:ring-2 focus-visible:ring-accent/40 focus-visible:ring-offset-1 focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-50';
+		'inline-flex cursor-pointer items-center justify-center gap-2 rounded-ctl font-medium whitespace-nowrap transition-colors duration-150 outline-none focus-visible:ring-2 focus-visible:ring-ring/40 focus-visible:ring-offset-1 disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0';
 	const variants = {
-		primary: 'bg-accent font-semibold text-white shadow-sm hover:brightness-105 active:scale-[0.98]',
-		secondary: 'border border-neutral-200 bg-white font-medium text-neutral-700 hover:bg-neutral-50',
-		ghost: 'font-medium text-neutral-600 hover:bg-neutral-100'
+		primary:
+			'bg-primary font-semibold text-primary-foreground shadow-sm hover:brightness-105 active:scale-[0.98]',
+		secondary: 'border border-border bg-background text-neutral-700 shadow-sm hover:bg-neutral-50',
+		ghost: 'text-neutral-600 hover:bg-neutral-100 hover:text-neutral-900'
 	};
 	const sizes = { sm: 'h-8 px-3 text-xs', md: 'h-9.5 px-4 text-sm' };
 </script>
 
-<button {type} {disabled} {onclick} class="{base} {variants[variant]} {sizes[size]} {extra}">
+<button {type} {disabled} {onclick} class={cn(base, variants[variant], sizes[size], extra)}>
 	{@render children()}
 </button>

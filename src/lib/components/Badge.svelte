@@ -1,15 +1,16 @@
 <script lang="ts">
 	import type { BadgeTone } from '$lib/types';
+	import { cn } from '$lib/utils';
 
 	let { text, tone = 'neutral', dot = false }: { text: string; tone?: BadgeTone; dot?: boolean } =
 		$props();
 
 	const toneClasses: Record<BadgeTone, string> = {
-		neutral: 'text-neutral-600 bg-neutral-100',
-		blue: 'text-blue-700 bg-blue-50',
-		green: 'text-emerald-700 bg-emerald-50',
-		amber: 'text-amber-800 bg-amber-50',
-		red: 'text-red-700 bg-red-50'
+		neutral: 'bg-neutral-100 text-neutral-600 ring-neutral-200',
+		blue: 'bg-blue-50 text-blue-700 ring-blue-200',
+		green: 'bg-emerald-50 text-emerald-700 ring-emerald-200',
+		amber: 'bg-amber-50 text-amber-800 ring-amber-200',
+		red: 'bg-red-50 text-red-700 ring-red-200'
 	};
 
 	const dotClasses: Record<BadgeTone, string> = {
@@ -22,12 +23,13 @@
 </script>
 
 <span
-	class="inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2.5 py-0.5 text-xs font-semibold {toneClasses[
-		tone
-	]}"
+	class={cn(
+		'inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 text-xs font-semibold whitespace-nowrap ring-1 ring-inset',
+		toneClasses[tone]
+	)}
 >
 	{#if dot}
-		<span class="h-1.5 w-1.5 rounded-full {dotClasses[tone]}"></span>
+		<span class={cn('h-1.5 w-1.5 rounded-full', dotClasses[tone])}></span>
 	{/if}
 	{text}
 </span>

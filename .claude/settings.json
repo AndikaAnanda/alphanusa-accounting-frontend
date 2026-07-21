@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm src/lib/icons/paths.ts)",
+      "Bash(rmdir src/lib/icons)",
+      "Bash(bun run *)"
+    ]
+  }
+}
